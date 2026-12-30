@@ -5,6 +5,7 @@ import math
 import re
 from collections import defaultdict
 from datetime import UTC, datetime
+from html import escape
 from pathlib import Path
 from statistics import median
 
@@ -107,10 +108,56 @@ def markdown(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def page(data: dict) -> str:
+    template = (Path(__file__).parent / "site.html").read_text()
+    rows = "\n".join(entry_html(position, entry) for position, entry in enumerate(data["entries"], 1))
+    return template.replace("__GENERATED__", data["generated"]).replace("__ROWS__", rows)
+
+
+def entry_html(position: int, entry: dict) -> str:
+    """A row of the ranking and its hidden detail. Everything is escaped: reasons can quote third-party pages."""
+
+    def number(key, form):
+        return format(entry[key], form) if key in entry else "-"
+
+    def score(passed_total):
+        return "{}/{}".format(*passed_total) if passed_total[1] else "-"
+
+    def test_html(test):
+        reasons = f": {'; '.join(test['reasons'])}" if test["reasons"] else ""
+        verdict = escape(test["verdict"])
+        return f'<li>{escape(test["test"])} <span class="{verdict}">{verdict}{escape(reasons)}</span></li>'
+
+    connector, browser, mode = (escape(str(entry[key])) for key in ("connector", "browser", "mode"))
+
+    def share(passed_total):
+        return passed_total[0] / passed_total[1] if passed_total[1] else ""
+
+    cells = [
+        number("memory_mb", ".0f"),
+        number("cpu_seconds", ".1f"),
+        number("render_ms", ".0f"),
+        number("launch_seconds", ".1f"),
+        number("cost", ".2f"),
+    ]
+    versions = "library {}, browser {}".format(*(entry.get(k, "?") for k in ("library_version", "browser_version")))
+    return (
+        f'<tbody data-mode="{mode}" data-name="{connector} {browser}">\n'
+        f'<tr class="entry"><td>{position}</td><td class="name"><input class="open" type="checkbox" id="e{position}">'
+        f'<label for="e{position}">{connector}</label></td><td class="name">{browser}</td><td class="name">{mode}</td>'
+        # Passed tests sort by share, which the text does not give.
+        + "".join(f'<td data-value="{share(entry[key])}">{score(entry[key])}</td>' for key in ("local", "web"))
+        + "".join(f"<td>{cell}</td>" for cell in cells)
+        + f'</tr>\n<tr class="detail"><td colspan="11"><div class="dim">{escape(versions)}</div><ul>'
+        + "".join(map(test_html, entry["tests"]))
+        + "</ul></td></tr>\n</tbody>"
+    )
+
+
 def site(results: list[dict], out: Path) -> None:
-    """The static website: a page that draws `data.json`."""
+    """The static website, with everything already in the page, and the same data as JSON."""
     data = {"generated": f"{datetime.now(UTC):%Y-%m-%d}", "entries": rank(collect(results))}
     out.mkdir(parents=True, exist_ok=True)
     (out / "data.json").write_text(json.dumps(data, indent=1) + "\n")
-    (out / "index.html").write_text((Path(__file__).parent / "site.html").read_text())
+    (out / "index.html").write_text(page(data))
     (out / ".nojekyll").touch()

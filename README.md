@@ -50,10 +50,10 @@ have no render time and go last in a tie. Compare results from one machine only;
 
 ### Website
 
-`arena site [result files]` writes `docs/`: a page and the `data.json` it draws. Only the ranking, versions
+`arena site [result files]` writes `docs/`: a page with the whole ranking in its HTML, and the same data in `data.json`. Only the ranking, versions
 and each test's verdict and reasons are published, not the signals or page text. To publish it with GitHub
 Pages, commit `docs/` and choose "Deploy from a branch", folder `/docs`, in the repository settings. To look
-at it locally: `python3 -m http.server -d docs`.
+at it locally, open `docs/index.html`.
 
 ### External websites
 

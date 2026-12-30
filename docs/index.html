@@ -14,22 +14,150 @@
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
   th { font-weight: 600; } td.name, th.name { text-align: left; }
-  tr.entry { cursor: pointer; } tr.entry:hover { background: light-dark(#f2f2ec, #1f2125); }
+  tr.entry:hover { background: light-dark(#f2f2ec, #1f2125); }
   tr.detail td { text-align: left; white-space: normal; padding-left: 40px; }
   tr.detail ul { margin: 4px 0; padding: 0; list-style: none; }
-  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  tr.entry button { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th[aria-sort="ascending"] button::after { content: " \2191"; }
+  th[aria-sort="descending"] button::after { content: " \2193"; }
+  input.open { position: absolute; opacity: 0; }
+  input.open:focus-visible + label { outline: 2px solid; }
+  tbody:not(:has(input.open:checked)) tr.detail { display: none; }
+  input.open + label { margin: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .human { color: var(--good); } .detected, .error { color: var(--bad); } .unsupported { color: var(--odd); }
 </style>
 <h1>browser-arena</h1>
 <p>Browser automation libraries and patched browsers against bot detection tests.
-  <span class="dim" id="generated"></span></p>
-<p><label>Mode <select id="mode"><option value="">all</option><option>headed</option><option>headless</option></select></label>
+  <span class="dim">Updated 2026-12-30.</span></p>
+<p id="filters" hidden><label>Mode <select id="mode"><option value="">all</option><option>headed</option><option>headless</option></select></label>
   <label>Search <input id="search" type="search" placeholder="connector or browser"></label></p>
 <div class="scroll"><table>
   <thead><tr><th>#</th><th class="name">Connector</th><th class="name">Browser</th><th class="name">Mode</th>
     <th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th></tr></thead>
-  <tbody id="rows"></tbody>
+<tbody data-mode="headed" data-name="zendriver chrome">
+<tr class="entry"><td>1</td><td class="name"><input class="open" type="checkbox" id="e1"><label for="e1">zendriver</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>383</td><td>3.7</td><td>287</td><td>0.3</td><td>1.90</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.20.1, browser 159.0.8154.112</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="pydoll chrome">
+<tr class="entry"><td>2</td><td class="name"><input class="open" type="checkbox" id="e2"><label for="e2">pydoll</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>382</td><td>3.9</td><td>279</td><td>0.3</td><td>1.91</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 3.0.1, browser 159.0.8154.112</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="nodriver chrome">
+<tr class="entry"><td>3</td><td class="name"><input class="open" type="checkbox" id="e3"><label for="e3">nodriver</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>378</td><td>4.1</td><td>283</td><td>0.3</td><td>1.94</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.50.99, browser 159.0.8154.112</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="seleniumbase chrome">
+<tr class="entry"><td>4</td><td class="name"><input class="open" type="checkbox" id="e4"><label for="e4">seleniumbase</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>426</td><td>5.2</td><td>277</td><td>1.4</td><td>2.17</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 4.60.5, browser 159.0.0.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="zendriver chromium">
+<tr class="entry"><td>5</td><td class="name"><input class="open" type="checkbox" id="e5"><label for="e5">zendriver</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>368</td><td>4.8</td><td>371</td><td>0.3</td><td>2.22</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.20.1, browser 156.0.8078.159</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="nodriver chromium">
+<tr class="entry"><td>6</td><td class="name"><input class="open" type="checkbox" id="e6"><label for="e6">nodriver</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>365</td><td>4.9</td><td>375</td><td>0.3</td><td>2.23</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.50.99, browser 156.0.8078.159</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="pydoll chromium">
+<tr class="entry"><td>7</td><td class="name"><input class="open" type="checkbox" id="e7"><label for="e7">pydoll</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>370</td><td>4.8</td><td>378</td><td>0.3</td><td>2.24</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 3.0.1, browser 156.0.8078.159</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="patchright default">
+<tr class="entry"><td>8</td><td class="name"><input class="open" type="checkbox" id="e8"><label for="e8">patchright</label></td><td class="name">default</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>451</td><td>4.3</td><td>380</td><td>0.7</td><td>2.32</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 161.0.8219.4</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="patchright chrome">
+<tr class="entry"><td>9</td><td class="name"><input class="open" type="checkbox" id="e9"><label for="e9">patchright</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>444</td><td>4.7</td><td>365</td><td>0.8</td><td>2.33</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 159.0.8154.112</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="seleniumbase chromium">
+<tr class="entry"><td>10</td><td class="name"><input class="open" type="checkbox" id="e10"><label for="e10">seleniumbase</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>415</td><td>6.1</td><td>369</td><td>1.4</td><td>2.50</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 4.60.5, browser 156.0.0.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="patchright chromium">
+<tr class="entry"><td>11</td><td class="name"><input class="open" type="checkbox" id="e11"><label for="e11">patchright</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>414</td><td>5.7</td><td>470</td><td>0.7</td><td>2.64</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 156.0.8078.159</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="cloakbrowser default">
+<tr class="entry"><td>12</td><td class="name"><input class="open" type="checkbox" id="e12"><label for="e12">cloakbrowser</label></td><td class="name">default</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>466</td><td>6.4</td><td>492</td><td>1.0</td><td>2.90</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.6.5, browser 146.0.7680.177</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="moltskin default">
+<tr class="entry"><td>13</td><td class="name"><input class="open" type="checkbox" id="e13"><label for="e13">moltskin</label></td><td class="name">default</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>539</td><td>6.5</td><td>445</td><td>1.1</td><td>2.96</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.0.21, browser 159.0.8154.113</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="clearcote default">
+<tr class="entry"><td>14</td><td class="name"><input class="open" type="checkbox" id="e14"><label for="e14">clearcote</label></td><td class="name">default</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>542</td><td>9.3</td><td>453</td><td>4.7</td><td>3.37</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.84.0, browser 158.0.0.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="invisible-playwright default">
+<tr class="entry"><td>15</td><td class="name"><input class="open" type="checkbox" id="e15"><label for="e15">invisible-playwright</label></td><td class="name">default</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>668</td><td>9.3</td><td>387</td><td>3.3</td><td>3.42</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 79.67.0, browser 159.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="camoufox default">
+<tr class="entry"><td>16</td><td class="name"><input class="open" type="checkbox" id="e16"><label for="e16">camoufox</label></td><td class="name">default</td><td class="name">headed</td><td data-value="1.0">11/11</td><td data-value="">-</td><td>1266</td><td>12.7</td><td>451</td><td>2.8</td><td>4.95</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.5.13, browser 159.0-beta.54</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="shardbrowser default">
+<tr class="entry"><td>17</td><td class="name"><input class="open" type="checkbox" id="e17"><label for="e17">shardbrowser</label></td><td class="name">default</td><td class="name">headed</td><td data-value="0.9090909090909091">10/11</td><td data-value="">-</td><td>455</td><td>4.6</td><td>283</td><td>1.7</td><td>2.14</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 2.1.9, browser 159.0.8154.58</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="detected">detected: claims Chrome without plugins</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright firefox">
+<tr class="entry"><td>18</td><td class="name"><input class="open" type="checkbox" id="e18"><label for="e18">playwright</label></td><td class="name">firefox</td><td class="name">headed</td><td data-value="0.8181818181818182">9/11</td><td data-value="">-</td><td>458</td><td>8.1</td><td>589</td><td>2.1</td><td>3.31</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 162.0.1</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="selenium firefox">
+<tr class="entry"><td>19</td><td class="name"><input class="open" type="checkbox" id="e19"><label for="e19">selenium</label></td><td class="name">firefox</td><td class="name">headed</td><td data-value="0.8181818181818182">9/11</td><td data-value="">-</td><td>629</td><td>10.2</td><td>581</td><td>2.5</td><td>3.96</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 4.55.0, browser 153.9.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="selenium chrome">
+<tr class="entry"><td>20</td><td class="name"><input class="open" type="checkbox" id="e20"><label for="e20">selenium</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>341</td><td>3.3</td><td>280</td><td>0.4</td><td>1.73</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 4.55.0, browser 159.0.8154.112</div><ul><li>automation-globals <span class="detected">detected: automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Array; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Object; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Promise; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Proxy; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_ShadowRoot; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Symbol; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_JSON; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Window</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome; detectDistinctiveProperties: selenium</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright chrome">
+<tr class="entry"><td>21</td><td class="name"><input class="open" type="checkbox" id="e21"><label for="e21">playwright</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>416</td><td>4.2</td><td>340</td><td>0.7</td><td>2.14</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 159.0.8154.112</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="detected">detected: window larger than the screen</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="selenium chromium">
+<tr class="entry"><td>22</td><td class="name"><input class="open" type="checkbox" id="e22"><label for="e22">selenium</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>354</td><td>4.5</td><td>375</td><td>0.4</td><td>2.16</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 4.55.0, browser 156.0.8078.159</div><ul><li>automation-globals <span class="detected">detected: automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Array; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Object; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Promise; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Proxy; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Symbol; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_JSON; automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Window</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome; detectDistinctiveProperties: selenium</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright default">
+<tr class="entry"><td>23</td><td class="name"><input class="open" type="checkbox" id="e23"><label for="e23">playwright</label></td><td class="name">default</td><td class="name">headed</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>441</td><td>4.5</td><td>388</td><td>0.9</td><td>2.34</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 161.0.8219.4</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="detected">detected: window larger than the screen</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright chromium">
+<tr class="entry"><td>24</td><td class="name"><input class="open" type="checkbox" id="e24"><label for="e24">playwright</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>414</td><td>5.7</td><td>468</td><td>0.8</td><td>2.64</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.66.1, browser 156.0.8078.159</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome</span></li><li>consistency <span class="human">human</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="detected">detected: window larger than the screen</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headless" data-name="obscura default">
+<tr class="entry"><td>25</td><td class="name"><input class="open" type="checkbox" id="e25"><label for="e25">obscura</label></td><td class="name">default</td><td class="name">headless</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>165</td><td>10.4</td><td>1845</td><td>0.5</td><td>3.75</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.3.0, browser 143.0.0.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="detected">detected: hardwareConcurrency differs in the iframe; deviceMemory differs in the iframe</span></li><li>engine-features <span class="detected">detected: canvas does not measure text; audio does not render</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="detected">detected: toDataURL is not native code; navigator.onLine redefined on the object; navigator.cookieEnabled redefined on the object; navigator.maxTouchPoints redefined on the object; navigator.vendor redefined on the object; navigator.product redefined on the object; navigator.productSub redefined on the object; navigator.doNotTrack redefined on the object; navigator.connection redefined on the object; navigator.pdfViewerEnabled redefined on the object; navigator.userAgentData redefined on the object; navigator.serviceWorker redefined on the object; navigator.mediaDevices redefined on the object; navigator.clipboard redefined on the object; navigator.permissions redefined on the object; navigator.getBattery redefined on the object; navigator.getGamepads redefined on the object; navigator.sendBeacon redefined on the object; navigator.javaEnabled redefined on the object; navigator.geolocation redefined on the object; navigator.storage redefined on the object; navigator.credentials redefined on the object; navigator.mediaCapabilities redefined on the object; navigator.locks redefined on the object; navigator.keyboard redefined on the object; navigator.gpu redefined on the object; navigator.wakeLock redefined on the object</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headless" data-name="obscura stealth">
+<tr class="entry"><td>26</td><td class="name"><input class="open" type="checkbox" id="e26"><label for="e26">obscura</label></td><td class="name">stealth</td><td class="name">headless</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>168</td><td>10.4</td><td>1871</td><td>0.5</td><td>3.79</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 0.3.0, browser 145.0.0.0</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="detected">detected: hardwareConcurrency differs in the iframe</span></li><li>engine-features <span class="detected">detected: canvas does not measure text; audio does not render</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="detected">detected: toDataURL is not native code; navigator.onLine redefined on the object; navigator.cookieEnabled redefined on the object; navigator.maxTouchPoints redefined on the object; navigator.vendor redefined on the object; navigator.product redefined on the object; navigator.productSub redefined on the object; navigator.doNotTrack redefined on the object; navigator.connection redefined on the object; navigator.pdfViewerEnabled redefined on the object; navigator.userAgentData redefined on the object; navigator.serviceWorker redefined on the object; navigator.mediaDevices redefined on the object; navigator.clipboard redefined on the object; navigator.permissions redefined on the object; navigator.getBattery redefined on the object; navigator.getGamepads redefined on the object; navigator.sendBeacon redefined on the object; navigator.javaEnabled redefined on the object; navigator.geolocation redefined on the object; navigator.storage redefined on the object; navigator.credentials redefined on the object; navigator.mediaCapabilities redefined on the object; navigator.locks redefined on the object; navigator.keyboard redefined on the object; navigator.gpu redefined on the object; navigator.wakeLock redefined on the object</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headless" data-name="lightpanda default">
+<tr class="entry"><td>27</td><td class="name"><input class="open" type="checkbox" id="e27"><label for="e27">lightpanda</label></td><td class="name">default</td><td class="name">headless</td><td data-value="0.7272727272727273">8/11</td><td data-value="">-</td><td>129</td><td>1.7</td><td>-</td><td>0.4</td><td>-</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.0.11, browser 124.0.6367.29</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="human">human</span></li><li>consistency <span class="detected">detected: could not read the worker</span></li><li>engine-features <span class="detected">detected: canvas does not draw; canvas does not measure text; no real layout</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="human">human</span></li><li>known-browser <span class="detected">detected: not a known browser: Lightpanda/1.0</span></li><li>native-functions <span class="human">human</span></li><li>navigator-webdriver <span class="human">human</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright-stealth chrome">
+<tr class="entry"><td>28</td><td class="name"><input class="open" type="checkbox" id="e28"><label for="e28">playwright-stealth</label></td><td class="name">chrome</td><td class="name">headed</td><td data-value="0.45454545454545453">5/11</td><td data-value="">-</td><td>419</td><td>4.4</td><td>380</td><td>0.7</td><td>2.28</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.2.0, browser 159.0.8154.112</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectProductSub: unknown</span></li><li>consistency <span class="detected">detected: userAgent differs in the worker; languages differs in the worker; platform differs in the worker; deviceMemory differs in the worker; renderer differs in the worker</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="detected">detected: Accept-Language differs from navigator.language; Sec-CH-UA-Platform missing or contradicts the user agent</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="detected">detected: navigator.plugins is not native code</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is missing</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="detected">detected: window larger than the screen</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright-stealth default">
+<tr class="entry"><td>29</td><td class="name"><input class="open" type="checkbox" id="e29"><label for="e29">playwright-stealth</label></td><td class="name">default</td><td class="name">headed</td><td data-value="0.45454545454545453">5/11</td><td data-value="">-</td><td>446</td><td>4.3</td><td>374</td><td>0.8</td><td>2.29</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.2.0, browser 161.0.8219.4</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectProductSub: unknown</span></li><li>consistency <span class="detected">detected: userAgent differs in the worker; languages differs in the worker; platform differs in the worker; deviceMemory differs in the worker; renderer differs in the worker</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="detected">detected: Accept-Language differs from navigator.language; Sec-CH-UA-Platform missing or contradicts the user agent</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="detected">detected: navigator.plugins is not native code</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is missing</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="detected">detected: window larger than the screen</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright-stealth chromium">
+<tr class="entry"><td>30</td><td class="name"><input class="open" type="checkbox" id="e30"><label for="e30">playwright-stealth</label></td><td class="name">chromium</td><td class="name">headed</td><td data-value="0.45454545454545453">5/11</td><td data-value="">-</td><td>421</td><td>6.0</td><td>469</td><td>0.9</td><td>2.70</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.2.0, browser 156.0.8078.159</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectProductSub: unknown</span></li><li>consistency <span class="detected">detected: userAgent differs in the worker; languages differs in the worker; platform differs in the worker; deviceMemory differs in the worker; renderer differs in the worker</span></li><li>engine-features <span class="human">human</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="detected">detected: Accept-Language differs from navigator.language; Sec-CH-UA-Platform missing or contradicts the user agent</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="detected">detected: navigator.plugins is not native code</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is missing</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="detected">detected: window larger than the screen</span></li></ul></td></tr>
+</tbody>
+<tbody data-mode="headed" data-name="playwright-stealth firefox">
+<tr class="entry"><td>31</td><td class="name"><input class="open" type="checkbox" id="e31"><label for="e31">playwright-stealth</label></td><td class="name">firefox</td><td class="name">headed</td><td data-value="0.45454545454545453">5/11</td><td data-value="">-</td><td>460</td><td>7.9</td><td>615</td><td>2.0</td><td>3.34</td></tr>
+<tr class="detail"><td colspan="11"><div class="dim">library 1.2.0, browser 162.0.1</div><ul><li>automation-globals <span class="human">human</span></li><li>botd <span class="detected">detected: detectWebDriver: headless_chrome; detectProductSub: unknown</span></li><li>consistency <span class="detected">detected: languages differs in the worker; platform differs in the worker</span></li><li>engine-features <span class="detected">detected: claims Chrome without userAgentData</span></li><li>headless-ua <span class="human">human</span></li><li>http-headers <span class="detected">detected: Accept-Language differs from navigator.language</span></li><li>known-browser <span class="human">human</span></li><li>native-functions <span class="detected">detected: navigator.plugins is not native code</span></li><li>navigator-webdriver <span class="detected">detected: navigator.webdriver is true</span></li><li>notification-permission <span class="human">human</span></li><li>window-screen <span class="human">human</span></li></ul></td></tr>
+</tbody>
 </table></div>
 <p class="dim" id="empty" hidden>No entry matches.</p>
 <h2>How to read it</h2>
@@ -46,69 +174,55 @@
   <li>Select an entry to see each test and why it was flagged.</li>
 </ul>
 <script>
-  // Every value is written as text: reasons can quote third-party pages.
-  const el = (tag, text, className) => {
-    const node = document.createElement(tag);
-    if (text !== undefined) node.textContent = text;
-    if (className) node.className = className;
-    return node;
-  };
-  const number = (value, digits) => (value === undefined ? "-" : value.toFixed(digits));
-  const score = ([passed, total]) => (total ? `${passed}/${total}` : "-");
-
-  function detail(entry) {
-    const row = el("tr", undefined, "detail");
-    const cell = row.appendChild(el("td"));
-    cell.colSpan = 11;
-    cell.append(el("div", `library ${entry.library_version ?? "?"}, browser ${entry.browser_version ?? "?"}`, "dim"));
-    const list = cell.appendChild(el("ul"));
-    for (const test of entry.tests) {
-      const item = list.appendChild(el("li"));
-      const reasons = test.reasons.length ? `: ${test.reasons.join("; ")}` : "";
-      item.append(`${test.test} `, el("span", test.verdict + reasons, test.verdict));
+  // Only filtering and sorting need a script.
+  const mode = document.getElementById("mode");
+  const search = document.getElementById("search");
+  const filter = () => {
+    let shown = 0;
+    for (const entry of document.querySelectorAll("tbody")) {
+      const matches = (!mode.value || entry.dataset.mode === mode.value) &&
+        entry.dataset.name.includes(search.value.toLowerCase());
+      entry.hidden = !matches;
+      shown += matches;
     }
-    return row;
-  }
+    document.getElementById("empty").hidden = shown > 0;
+  };
+  mode.addEventListener("change", filter);
+  search.addEventListener("input", filter);
+  document.getElementById("filters").hidden = false;
+  filter();
 
-  function draw(entries) {
-    const mode = document.getElementById("mode").value;
-    const search = document.getElementById("search").value.toLowerCase();
-    const body = document.getElementById("rows");
-    body.replaceChildren();
-    entries.forEach((entry, index) => {
-      if (mode && entry.mode !== mode) return;
-      if (!`${entry.connector} ${entry.browser}`.toLowerCase().includes(search)) return;
-      const row = body.appendChild(el("tr", undefined, "entry"));
-      row.append(el("td", index + 1));
-      const name = row.appendChild(el("td", undefined, "name"));
-      const button = name.appendChild(el("button", entry.connector));
-      button.setAttribute("aria-expanded", "false");
-      row.append(el("td", entry.browser, "name"), el("td", entry.mode, "name"));
-      for (const value of [score(entry.local), score(entry.web), number(entry.memory_mb, 0),
-                           number(entry.cpu_seconds, 1), number(entry.render_ms, 0),
-                           number(entry.launch_seconds, 1), number(entry.cost, 2)]) {
-        row.append(el("td", value));
-      }
-      let open;
-      row.addEventListener("click", () => {
-        if (open) open.remove(), (open = null);
-        else row.after((open = detail(entry)));
-        button.setAttribute("aria-expanded", String(Boolean(open)));
-      });
+  // A column sorts best first; a second click reverses it. Missing values stay last either way.
+  const table = document.querySelector("table");
+  const headers = [...table.querySelectorAll("th")];
+  const valueOf = (entry, column) => {
+    const cell = entry.querySelector("tr.entry").cells[column];
+    const text = cell.dataset.value ?? cell.textContent.trim();
+    if (text === "" || text === "-") return null;
+    return Number.isNaN(Number(text)) ? text : Number(text);
+  };
+  const sort = (column, descending) => {
+    const entries = [...table.tBodies].sort((a, b) => {
+      const [x, y] = [valueOf(a, column), valueOf(b, column)];
+      if (x === null || y === null) return (x === null) - (y === null) || valueOf(a, 0) - valueOf(b, 0);
+      const order = typeof x === "number" ? x - y : x.localeCompare(y);
+      return (descending ? -order : order) || valueOf(a, 0) - valueOf(b, 0);
     });
-    document.getElementById("empty").hidden = body.childElementCount > 0;
-  }
-
-  fetch("data.json")
-    .then((response) => response.json())
-    .then(({ generated, entries }) => {
-      document.getElementById("generated").textContent = `Updated ${generated}.`;
-      document.getElementById("mode").addEventListener("change", () => draw(entries));
-      document.getElementById("search").addEventListener("input", () => draw(entries));
-      draw(entries);
-    })
-    .catch(() => {
-      document.getElementById("generated").textContent = "Could not load data.json (serve this folder over HTTP).";
+    table.append(...entries);
+  };
+  headers.forEach((header, column) => {
+    const higherIsBetter = ["Local", "Web"].includes(header.textContent);
+    const button = document.createElement("button");
+    button.textContent = header.textContent;
+    header.replaceChildren(button);
+    button.addEventListener("click", () => {
+      const current = header.getAttribute("aria-sort");
+      const descending = current ? current === "ascending" : higherIsBetter;
+      headers.forEach((other) => other.removeAttribute("aria-sort"));
+      header.setAttribute("aria-sort", descending ? "descending" : "ascending");
+      sort(column, descending);
     });
+  });
+  headers[0].setAttribute("aria-sort", "ascending");
 </script>
 </html>

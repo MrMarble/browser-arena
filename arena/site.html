@@ -14,22 +14,27 @@
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
   th { font-weight: 600; } td.name, th.name { text-align: left; }
-  tr.entry { cursor: pointer; } tr.entry:hover { background: light-dark(#f2f2ec, #1f2125); }
+  tr.entry:hover { background: light-dark(#f2f2ec, #1f2125); }
   tr.detail td { text-align: left; white-space: normal; padding-left: 40px; }
   tr.detail ul { margin: 4px 0; padding: 0; list-style: none; }
-  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  tr.entry button { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  th[aria-sort="ascending"] button::after { content: " \2191"; }
+  th[aria-sort="descending"] button::after { content: " \2193"; }
+  input.open { position: absolute; opacity: 0; }
+  input.open:focus-visible + label { outline: 2px solid; }
+  tbody:not(:has(input.open:checked)) tr.detail { display: none; }
+  input.open + label { margin: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .human { color: var(--good); } .detected, .error { color: var(--bad); } .unsupported { color: var(--odd); }
 </style>
 <h1>browser-arena</h1>
 <p>Browser automation libraries and patched browsers against bot detection tests.
-  <span class="dim" id="generated"></span></p>
-<p><label>Mode <select id="mode"><option value="">all</option><option>headed</option><option>headless</option></select></label>
+  <span class="dim">Updated __GENERATED__.</span></p>
+<p id="filters" hidden><label>Mode <select id="mode"><option value="">all</option><option>headed</option><option>headless</option></select></label>
   <label>Search <input id="search" type="search" placeholder="connector or browser"></label></p>
 <div class="scroll"><table>
   <thead><tr><th>#</th><th class="name">Connector</th><th class="name">Browser</th><th class="name">Mode</th>
     <th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th></tr></thead>
-  <tbody id="rows"></tbody>
+__ROWS__
 </table></div>
 <p class="dim" id="empty" hidden>No entry matches.</p>
 <h2>How to read it</h2>
@@ -46,69 +51,55 @@
   <li>Select an entry to see each test and why it was flagged.</li>
 </ul>
 <script>
-  // Every value is written as text: reasons can quote third-party pages.
-  const el = (tag, text, className) => {
-    const node = document.createElement(tag);
-    if (text !== undefined) node.textContent = text;
-    if (className) node.className = className;
-    return node;
-  };
-  const number = (value, digits) => (value === undefined ? "-" : value.toFixed(digits));
-  const score = ([passed, total]) => (total ? `${passed}/${total}` : "-");
-
-  function detail(entry) {
-    const row = el("tr", undefined, "detail");
-    const cell = row.appendChild(el("td"));
-    cell.colSpan = 11;
-    cell.append(el("div", `library ${entry.library_version ?? "?"}, browser ${entry.browser_version ?? "?"}`, "dim"));
-    const list = cell.appendChild(el("ul"));
-    for (const test of entry.tests) {
-      const item = list.appendChild(el("li"));
-      const reasons = test.reasons.length ? `: ${test.reasons.join("; ")}` : "";
-      item.append(`${test.test} `, el("span", test.verdict + reasons, test.verdict));
+  // Only filtering and sorting need a script.
+  const mode = document.getElementById("mode");
+  const search = document.getElementById("search");
+  const filter = () => {
+    let shown = 0;
+    for (const entry of document.querySelectorAll("tbody")) {
+      const matches = (!mode.value || entry.dataset.mode === mode.value) &&
+        entry.dataset.name.includes(search.value.toLowerCase());
+      entry.hidden = !matches;
+      shown += matches;
     }
-    return row;
-  }
+    document.getElementById("empty").hidden = shown > 0;
+  };
+  mode.addEventListener("change", filter);
+  search.addEventListener("input", filter);
+  document.getElementById("filters").hidden = false;
+  filter();
 
-  function draw(entries) {
-    const mode = document.getElementById("mode").value;
-    const search = document.getElementById("search").value.toLowerCase();
-    const body = document.getElementById("rows");
-    body.replaceChildren();
-    entries.forEach((entry, index) => {
-      if (mode && entry.mode !== mode) return;
-      if (!`${entry.connector} ${entry.browser}`.toLowerCase().includes(search)) return;
-      const row = body.appendChild(el("tr", undefined, "entry"));
-      row.append(el("td", index + 1));
-      const name = row.appendChild(el("td", undefined, "name"));
-      const button = name.appendChild(el("button", entry.connector));
-      button.setAttribute("aria-expanded", "false");
-      row.append(el("td", entry.browser, "name"), el("td", entry.mode, "name"));
-      for (const value of [score(entry.local), score(entry.web), number(entry.memory_mb, 0),
-                           number(entry.cpu_seconds, 1), number(entry.render_ms, 0),
-                           number(entry.launch_seconds, 1), number(entry.cost, 2)]) {
-        row.append(el("td", value));
-      }
-      let open;
-      row.addEventListener("click", () => {
-        if (open) open.remove(), (open = null);
-        else row.after((open = detail(entry)));
-        button.setAttribute("aria-expanded", String(Boolean(open)));
-      });
+  // A column sorts best first; a second click reverses it. Missing values stay last either way.
+  const table = document.querySelector("table");
+  const headers = [...table.querySelectorAll("th")];
+  const valueOf = (entry, column) => {
+    const cell = entry.querySelector("tr.entry").cells[column];
+    const text = cell.dataset.value ?? cell.textContent.trim();
+    if (text === "" || text === "-") return null;
+    return Number.isNaN(Number(text)) ? text : Number(text);
+  };
+  const sort = (column, descending) => {
+    const entries = [...table.tBodies].sort((a, b) => {
+      const [x, y] = [valueOf(a, column), valueOf(b, column)];
+      if (x === null || y === null) return (x === null) - (y === null) || valueOf(a, 0) - valueOf(b, 0);
+      const order = typeof x === "number" ? x - y : x.localeCompare(y);
+      return (descending ? -order : order) || valueOf(a, 0) - valueOf(b, 0);
     });
-    document.getElementById("empty").hidden = body.childElementCount > 0;
-  }
-
-  fetch("data.json")
-    .then((response) => response.json())
-    .then(({ generated, entries }) => {
-      document.getElementById("generated").textContent = `Updated ${generated}.`;
-      document.getElementById("mode").addEventListener("change", () => draw(entries));
-      document.getElementById("search").addEventListener("input", () => draw(entries));
-      draw(entries);
-    })
-    .catch(() => {
-      document.getElementById("generated").textContent = "Could not load data.json (serve this folder over HTTP).";
+    table.append(...entries);
+  };
+  headers.forEach((header, column) => {
+    const higherIsBetter = ["Local", "Web"].includes(header.textContent);
+    const button = document.createElement("button");
+    button.textContent = header.textContent;
+    header.replaceChildren(button);
+    button.addEventListener("click", () => {
+      const current = header.getAttribute("aria-sort");
+      const descending = current ? current === "ascending" : higherIsBetter;
+      headers.forEach((other) => other.removeAttribute("aria-sort"));
+      header.setAttribute("aria-sort", descending ? "descending" : "ascending");
+      sort(column, descending);
     });
+  });
+  headers[0].setAttribute("aria-sort", "ascending");
 </script>
 </html>
