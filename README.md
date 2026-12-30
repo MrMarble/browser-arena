@@ -78,6 +78,9 @@ sites' terms may not allow automated visits.
 | obscura | default, stealth | headless |
 | lightpanda | default | headless |
 | blood | default | headless |
+| moli | default | headless |
+| fortress | default (patched Chromium) | headed, headless |
+| steel | default (Chromium of its image) | headed, headless |
 | camoucat (formerly Camoufox) | default (patched Firefox) | headed, headless |
 | invisible-playwright | default (patched Firefox) | headed, headless |
 | cloakbrowser | default (patched Chromium) | headed, headless |
@@ -93,8 +96,12 @@ Notes on some of them:
 
 - cloakbrowser is pinned to 0.6.5, the last release that runs without a license key. Its browser is older
   than what the project ships today.
+- fortress runs without a license key, which limits it to its first-generation engine. The launcher gets
+  `--no-first-run`, because the first-run dialog blocks a headed start in the container.
+- steel is its server in the official image, pinned by digest, and keeps its default 1920x1080 window, which
+  is larger than the virtual display.
 - invisible-playwright has a non-commercial license, and its browser sends an anonymous launch counter.
-- clearcote and shardbrowser download closed or separately licensed browser builds when the image is built.
+- clearcote, shardbrowser and fortress download closed or separately licensed browser builds when the image is built.
 - playwright-stealth drops one header of the library, a randomly generated `accept-encoding` that is often
   invalid and makes Chromium refuse to load pages.
 - clearcote looks up the public IP address at launch to set time zone and language (its default).

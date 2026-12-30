@@ -1,0 +1,4 @@
+name: steel
+# The Steel Browser server in its official image, with its own Chromium.
+browsers: [default]
+modes: [headless, headed]

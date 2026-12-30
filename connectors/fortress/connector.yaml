@@ -1,0 +1,4 @@
+name: fortress
+# Without a license key the engine runs its first-generation mode.
+browsers: [default]
+modes: [headless, headed]
