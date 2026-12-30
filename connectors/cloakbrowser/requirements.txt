@@ -1,0 +1,3 @@
+cloakbrowser==0.6.5
+# 1.66 removed a private module that this release imports.
+playwright==1.63.0

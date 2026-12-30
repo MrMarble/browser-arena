@@ -1,0 +1,4 @@
+name: seleniumbase
+# CDP Mode (`sb_cdp`), its stealth API for Chromium-based browsers.
+browsers: [chrome, chromium]
+modes: [headless, headed]

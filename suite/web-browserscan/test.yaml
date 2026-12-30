@@ -1,0 +1,6 @@
+category: external
+url: https://www.browserscan.net/bot-detection
+steps:
+  - goto: $page
+  - wait: {seconds: 25}
+timeout: 55

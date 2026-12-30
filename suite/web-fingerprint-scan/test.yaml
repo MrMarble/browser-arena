@@ -1,0 +1,6 @@
+category: external
+url: https://fingerprint-scan.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 45}
+timeout: 75

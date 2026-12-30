@@ -1,0 +1,9 @@
+category: external
+url: https://www.reddit.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+# Only checks that the page is served, not that the feed loads more posts.
+blocked: ['Prove your humanity', 'blocked by network security']
+served_html: ['<shreddit-app']

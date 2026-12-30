@@ -33,16 +33,20 @@ def judge(test_name: str, signals: dict) -> list[str]:
     rule = SUITE / test_name / "rule.py"
     if rule.is_file():
         return runpy.run_path(str(rule))["check"](signals)
-    return judge_page(load_tests()[test_name], signals["text"])
+    return judge_page(load_tests()[test_name], signals["text"], signals.get("html", ""))
 
 
-def judge_page(test: dict, text: str) -> list[str]:
-    """For external sites: look for the text of the block page, then for the text of the real one."""
-    if blocked := [marker for marker in test["blocked"] if marker in text]:
+def judge_page(test: dict, text: str, html: str) -> list[str]:
+    """For external sites: look for the marks of the block page, then for those of the real one.
+
+    `served` and `blocked` are searched in the visible text, `served_html` and `blocked_html` in the source.
+    """
+    sources = (("", text), ("_html", html))
+    if blocked := [m for suffix, source in sources for m in test.get(f"blocked{suffix}", []) if m in source]:
         return [f"block page: {blocked[0]}"]
     if not text.strip() and test.get("blocked_if_empty"):
         return ["empty block page"]
-    if any(marker in text for marker in test["served"]):
+    if any(m in source for suffix, source in sources for m in test.get(f"served{suffix}", [])):
         return []
     raise ValueError("unrecognised page")
 
@@ -221,7 +225,7 @@ def run_test(server: Server, connector: str, test_name: str, test: dict, browser
             process.call(op, timeout, **args)
         if external:
             text = process.call("text", timeout, selector="body")
-            signals = {"text": text}
+            signals = {"text": text, "html": process.call("html", timeout)}
             result["excerpt"] = excerpt(text)
         else:
             signals = wait_for_signals(server, run, timeout)

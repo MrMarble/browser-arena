@@ -1,0 +1,6 @@
+category: external
+url: https://pixelscan.net/bot-check
+steps:
+  - goto: $page
+  - wait: {seconds: 35}
+timeout: 65

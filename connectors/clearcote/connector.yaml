@@ -1,0 +1,4 @@
+name: clearcote
+# The open build, which needs no license key.
+browsers: [default]
+modes: [headless, headed]

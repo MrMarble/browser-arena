@@ -1,0 +1,6 @@
+category: external
+url: https://abrahamjuliot.github.io/creepjs/
+steps:
+  - goto: $page
+  - wait: {seconds: 30}
+timeout: 60

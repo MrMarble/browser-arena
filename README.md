@@ -37,9 +37,12 @@ A test must not flag a normal browser: check new ones with `arena serve`.
 
 ### External websites
 
-`web-*` tests load a third-party site and check whether the real page or a block page is served:
-Cloudflare (a challenge page and a community forum), DataDome, Akamai, PerimeterX, Kasada, Imperva,
-Shape, and the browser-use bot detection page. They run only with `--external` or `-t`, make one visit
+`web-*` tests load a third-party site. Some check whether the real page or a block page is served:
+Cloudflare (a challenge page and a community forum), DataDome (and Hermès), Akamai, PerimeterX,
+Kasada (Wizz Air and Ticketmaster), Imperva, Shape, Amazon, Google and Reddit. The others read the verdict
+of a public detection page: browser-use, CleanTalk, Scrapfly, BrowserScan, APIVoid, Pixelscan, Sannysoft,
+CreepJS, DeviceAndBrowserInfo and Fingerprint-Scan. Only what a page calls a bot counts, not what it calls
+suspicious, and checks that depend on the machine (GPU, IP address) are left out. They run only with `--external` or `-t`, make one visit
 per run with a pause in between, and solve no captchas. The results depend on your IP address, and the
 sites' terms may not allow automated visits.
 
@@ -53,8 +56,29 @@ sites' terms may not allow automated visits.
 | moltskin | default (patched Chromium) | headed, headless |
 | obscura | default, stealth | headless |
 | lightpanda | default | headless |
+| camoufox (now `camoucat`) | default (patched Firefox) | headed, headless |
+| invisible-playwright | default (patched Firefox) | headed, headless |
+| cloakbrowser | default (patched Chromium) | headed, headless |
+| clearcote | default (patched Chromium) | headed, headless |
+| shardbrowser | default (patched Chromium) | headed, headless |
+| playwright-stealth | default, chrome, chromium, firefox | headed, headless |
+| selenium | chrome, chromium, firefox | headed, headless |
+| seleniumbase (CDP Mode) | chrome, chromium | headed, headless |
+| zendriver | chrome, chromium | headed, headless |
+| pydoll | chrome, chromium | headed, headless |
 
-Donut Browser is not included: starting a browser through its API requires a paid plan.
+Notes on some of them:
+
+- cloakbrowser is pinned to 0.6.5, the last release that runs without a license key. Its browser is older
+  than what the project ships today.
+- invisible-playwright has a non-commercial license, and its browser sends an anonymous launch counter.
+- clearcote and shardbrowser download closed or separately licensed browser builds when the image is built.
+- playwright-stealth drops one header of the library, a randomly generated `accept-encoding` that is often
+  invalid and makes Chromium refuse to load pages.
+- clearcote looks up the public IP address at launch to set time zone and language (its default).
+
+Not included, because they need an account and mostly a paid plan: Donut Browser, AdsPower, Dolphin Anty,
+Kameleo, Multilogin, GoLogin, Octo Browser and Surfsky.
 
 Lint, format and type check:
 

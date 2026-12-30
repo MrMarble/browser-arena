@@ -1,0 +1,6 @@
+category: external
+url: https://cleantalk.org/am-i-a-bot
+steps:
+  - goto: $page
+  - wait: {seconds: 25}
+timeout: 55

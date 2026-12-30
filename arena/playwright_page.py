@@ -27,3 +27,6 @@ class PlaywrightPageConnector(Connector):
 
     def text(self, selector):
         return self.page.locator(selector).inner_text()
+
+    def html(self):
+        return self.page.content()

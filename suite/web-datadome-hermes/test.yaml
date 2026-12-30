@@ -1,0 +1,9 @@
+category: external
+url: https://www.hermes.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 15}
+timeout: 45
+served_html: ['id="main-content"']
+# The block page has no readable text.
+blocked_if_empty: true

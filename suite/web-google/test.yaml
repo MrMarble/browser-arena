@@ -1,0 +1,8 @@
+category: external
+url: https://www.google.com/search?q=what+is+my+user+agent
+steps:
+  - goto: $page
+  - wait: {seconds: 10}
+timeout: 45
+blocked: ['unusual traffic', 'tráfico inusual']
+served_html: ['id="search"']

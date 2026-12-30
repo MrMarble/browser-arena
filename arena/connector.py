@@ -5,7 +5,7 @@ import os
 import sys
 
 PROTOCOL_VERSION = 1
-OPERATIONS = ("launch", "goto", "click", "type", "wait", "text", "close")
+OPERATIONS = ("launch", "goto", "click", "type", "wait", "text", "html", "close")
 
 
 class Unsupported(Exception):

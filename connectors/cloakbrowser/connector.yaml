@@ -1,0 +1,4 @@
+name: cloakbrowser
+# 0.6.5 is the last release that runs without a license key, with an older browser.
+browsers: [default]
+modes: [headless, headed]

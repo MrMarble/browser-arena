@@ -1,0 +1,6 @@
+category: external
+url: https://bot.sannysoft.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 15}
+timeout: 45
