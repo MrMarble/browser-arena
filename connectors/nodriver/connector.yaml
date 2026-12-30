@@ -1,0 +1,4 @@
+name: nodriver
+# Ships no browser of its own (no `default`) and does not support Firefox.
+browsers: [chrome, chromium]
+modes: [headless, headed]

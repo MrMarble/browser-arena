@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>navigator.webdriver</title>
+<button id="start">Check</button>
+<p id="status"></p>
+<script>
+  document.getElementById("start").addEventListener("click", async () => {
+    const run = new URLSearchParams(location.search).get("run");
+    const signals = { webdriver: navigator.webdriver, userAgent: navigator.userAgent };
+    await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(signals) });
+    document.getElementById("status").textContent = "sent";
+  });
+</script>

@@ -1,0 +1,188 @@
+"""Start containers, run the steps of a test and get the verdict."""
+
+import json
+import queue
+import runpy
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.request
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+SUITE = ROOT / "suite"
+CONNECTORS = ROOT / "connectors"
+BASE_IMAGE = "arena-base"
+LAUNCH_TIMEOUT = 60
+
+
+class ConnectorError(Exception):
+    pass
+
+
+def image_name(connector: str) -> str:
+    return f"arena-{connector}"
+
+
+def load_tests() -> dict[str, dict]:
+    return {p.parent.name: yaml.safe_load(p.read_text()) for p in sorted(SUITE.glob("*/test.yaml"))}
+
+
+def load_connectors() -> dict[str, dict]:
+    return {p.parent.name: yaml.safe_load(p.read_text()) for p in sorted(CONNECTORS.glob("*/connector.yaml"))}
+
+
+def docker(*args: str) -> str:
+    done = subprocess.run(["docker", *args], capture_output=True, text=True)
+    if done.returncode:
+        raise ConnectorError(done.stderr.strip())
+    return done.stdout.strip()
+
+
+def build(connectors: list[str]) -> None:
+    subprocess.run(["docker", "build", "-t", BASE_IMAGE, "-f", ROOT / "docker/base.Dockerfile", ROOT], check=True)
+    for name in connectors:
+        subprocess.run(["docker", "build", "-t", image_name(name), CONNECTORS / name], check=True)
+
+
+class Server:
+    def __init__(self, container: str, url: str):
+        self.container = container
+        self.url = url  # reachable from the host
+
+    def signals(self, run: str) -> dict | None:
+        try:
+            with urllib.request.urlopen(f"{self.url}/result/{run}", timeout=5) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                return None
+            raise
+
+
+@contextmanager
+def test_server():
+    name = f"arena-server-{uuid.uuid4().hex[:8]}"
+    docker(
+        "run",
+        "-d",
+        "--rm",
+        "--name",
+        name,
+        "-p",
+        "127.0.0.1::8000",
+        "-v",
+        f"{SUITE}:/opt/arena/suite:ro",
+        BASE_IMAGE,
+        "python",
+        "-m",
+        "arena.server",
+    )
+    try:
+        url = "http://" + docker("port", name, "8000/tcp").splitlines()[0]
+        deadline = time.monotonic() + 20
+        while True:
+            try:
+                urllib.request.urlopen(f"{url}/health", timeout=1).close()
+                break
+            except OSError:
+                if time.monotonic() > deadline:
+                    raise ConnectorError("the test server did not start") from None
+                time.sleep(0.2)
+        yield Server(name, url)
+    finally:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True)
+
+
+class ConnectorProcess:
+    def __init__(self, connector: str, server: Server):
+        self.name = f"arena-{connector}-{uuid.uuid4().hex[:8]}"
+        self.process = subprocess.Popen(
+            [
+                "docker",
+                "run",
+                "-i",
+                "--rm",
+                "--init",
+                "--shm-size=1g",
+                "--name",
+                self.name,
+                "--network",
+                f"container:{server.container}",
+                image_name(connector),
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        assert self.process.stdin and self.process.stdout  # both are pipes
+        self.stdin, self.stdout = self.process.stdin, self.process.stdout
+        self.lines: queue.Queue[str] = queue.Queue()
+        threading.Thread(target=self._read, daemon=True).start()
+        self.next_id = 0
+
+    def _read(self):
+        for line in self.stdout:
+            self.lines.put(line)
+        self.lines.put("")
+
+    def call(self, op: str, timeout: float, **args):
+        self.next_id += 1
+        try:
+            self.stdin.write(json.dumps({"id": self.next_id, "op": op, "args": args}) + "\n")
+            self.stdin.flush()
+            line = self.lines.get(timeout=timeout)
+        except queue.Empty:
+            raise ConnectorError(f"{op}: timeout") from None
+        except BrokenPipeError:
+            line = ""
+        if not line:
+            raise ConnectorError(f"{op}: the connector exited")
+        reply = json.loads(line)
+        if reply["id"] != self.next_id:
+            raise ConnectorError(f"{op}: out-of-order reply")
+        if not reply["ok"]:
+            raise ConnectorError(reply["error"])
+        return reply.get("result")
+
+    def stop(self):
+        subprocess.run(["docker", "rm", "-f", self.name], capture_output=True)
+        self.process.wait(timeout=30)
+
+
+def run_test(server: Server, connector: str, test_name: str, test: dict, browser: str, mode: str) -> dict:
+    """Run a test once, with a fresh container and browser."""
+    run = uuid.uuid4().hex
+    timeout = test.get("timeout", 15)
+    page = f"http://localhost:8000/t/{test_name}?run={run}"
+    result = {"connector": connector, "test": test_name, "category": test["category"], "browser": browser, "mode": mode}
+    process = ConnectorProcess(connector, server)
+    try:
+        result["library_version"] = process.call("hello", LAUNCH_TIMEOUT)["library_version"]
+        result.update(process.call("launch", LAUNCH_TIMEOUT, headless=mode == "headless", browser=browser) or {})
+        for step in test["steps"]:
+            ((op, value),) = step.items()
+            args = dict(value) if isinstance(value, dict) else {"url" if op == "goto" else "selector": value}
+            if args.get("url") == "$page":
+                args["url"] = page
+            process.call(op, timeout, **args)
+        deadline = time.monotonic() + timeout
+        while (signals := server.signals(run)) is None:
+            if time.monotonic() > deadline:
+                raise ConnectorError("no signals received from the page")
+            time.sleep(0.2)
+        process.call("close", timeout)
+        detected = runpy.run_path(str(SUITE / test_name / "rule.py"))["detected"](signals)
+        result.update(verdict="detected" if detected else "human", signals=signals)
+    except ConnectorError as exc:
+        result.update(verdict="unsupported" if str(exc) == "unsupported" else "error", error=str(exc))
+    except Exception as exc:
+        result.update(verdict="error", error=f"{type(exc).__name__}: {exc}")
+    finally:
+        process.stop()
+    return result
