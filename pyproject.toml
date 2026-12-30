@@ -36,7 +36,7 @@ select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
 # Libraries that are only installed in their connector's image (their pins conflict with each other).
 [[tool.ty.overrides]]
 include = [
-    "connectors/camoufox",
+    "connectors/camoucat",
     "connectors/clearcote",
     "connectors/cloakbrowser",
     "connectors/invisible-playwright",

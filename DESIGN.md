@@ -170,7 +170,7 @@ arena site                          # static website (GitHub Pages, from docs/)
 ## 10. Phases
 
 1. Base image, CLI, protocol, Playwright connector and one local test.
-2. nodriver, Patchright, Camoufox, more local tests, `arena check`, `arena serve` and CI.
+2. nodriver, Patchright, Camoucat, more local tests, `arena check`, `arena serve` and CI.
 3. External tests, `network` with HTTPS, ranking and cron on the VPS.
 
 ## 11. Open decisions

@@ -1,0 +1,4 @@
+name: camoucat
+# Camoucat, formerly Camoufox. A patched Firefox.
+browsers: [default]
+modes: [headless, headed]

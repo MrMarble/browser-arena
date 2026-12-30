@@ -78,7 +78,7 @@ sites' terms may not allow automated visits.
 | obscura | default, stealth | headless |
 | lightpanda | default | headless |
 | blood | default | headless |
-| camoufox (now `camoucat`) | default (patched Firefox) | headed, headless |
+| camoucat (formerly Camoufox) | default (patched Firefox) | headed, headless |
 | invisible-playwright | default (patched Firefox) | headed, headless |
 | cloakbrowser | default (patched Chromium) | headed, headless |
 | clearcote | default (patched Chromium) | headed, headless |
