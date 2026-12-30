@@ -3262,6 +3262,126 @@
     }
    ],
    "cost": 3.3368356241711625
+  },
+  {
+   "connector": "blood",
+   "browser": "default",
+   "mode": "headless",
+   "local": [
+    5,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "0.1.13",
+   "browser_version": "151.0.0.0",
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome"
+     ]
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "audio does not render",
+      "claims Chrome without window.chrome",
+      "claims Chrome without plugins"
+     ]
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "Sec-CH-UA missing or with another version",
+      "Sec-CH-UA-Platform missing or contradicts the user agent"
+     ]
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is not native code",
+      "navigator.userAgent is not native code",
+      "navigator.platform is not native code",
+      "navigator.languages is not native code",
+      "navigator.hardwareConcurrency is not native code",
+      "navigator.deviceMemory is not native code",
+      "navigator.plugins is not native code",
+      "toString is not native code",
+      "query is not native code",
+      "toDataURL is not native code",
+      "getImageData is not native code",
+      "getParameter is not native code"
+     ]
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ]
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "window larger than the screen"
+     ]
+    }
+   ]
   }
  ]
 }

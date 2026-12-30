@@ -235,7 +235,12 @@ def run_test(server: Server, connector: str, test_name: str, test: dict, browser
             signals = {"text": text, "html": process.call("html", timeout)}
             result["excerpt"] = excerpt(text)
         else:
-            signals = wait_for_signals(server, run, timeout)
+            try:
+                signals = wait_for_signals(server, run, timeout)
+            except ConnectorError:
+                if test["category"] != PERFORMANCE:
+                    raise
+                raise ConnectorError("unsupported") from None  # the engine cannot finish the workload
         with suppress(ConnectorError):  # a connector may not implement `metrics`
             metrics |= process.call("metrics", timeout) or {}
         result["metrics"] = metrics

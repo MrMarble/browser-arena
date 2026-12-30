@@ -46,7 +46,8 @@ in every browser, three times by default.
 `arena report` orders the entries by local tests passed, then by websites passed (only if all entries
 visited the same ones), and breaks ties with performance: the `Cost` column is the geometric mean of
 memory, CPU time and render time, relative to the best entry (1.0 is the best). Engines that do not render
-have no render time and go last in a tie. Compare results from one machine only; they are not portable.
+have no render time and go last in a tie, as do
+those that cannot finish the workload (`unsupported`). Compare results from one machine only; they are not portable.
 
 ### Website
 
@@ -76,6 +77,7 @@ sites' terms may not allow automated visits.
 | moltskin | default (patched Chromium) | headed, headless |
 | obscura | default, stealth | headless |
 | lightpanda | default | headless |
+| blood | default | headless |
 | camoufox (now `camoucat`) | default (patched Firefox) | headed, headless |
 | invisible-playwright | default (patched Firefox) | headed, headless |
 | cloakbrowser | default (patched Chromium) | headed, headless |

@@ -56,7 +56,7 @@ def collect(results: list[dict]) -> list[dict]:
             for result in values:
                 row.update({key: result[key] for key in ("library_version", "browser_version") if key in result})
             if values[0]["category"] == PERFORMANCE:
-                for result in values:
+                for result in (r for r in values if r["verdict"] == "measured"):
                     for name, value in measurements(result).items():
                         measured[name].append(value)
                 continue

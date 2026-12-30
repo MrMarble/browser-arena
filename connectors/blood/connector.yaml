@@ -1,0 +1,4 @@
+name: blood
+# Blood Browser: its own engine, headless only.
+browsers: [default]
+modes: [headless]
