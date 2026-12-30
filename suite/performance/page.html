@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>performance</title>
+<p id="status">running</p>
+<div id="stage" style="width: 800px"></div>
+<script>
+  // The same fixed work for every browser, repeated; the median of each part is reported.
+  const ROUNDS = 5;
+
+  const script = () => {
+    let text = "";
+    for (let i = 0; i < 20; i++) {
+      const items = Array.from({ length: 5000 }, (_, n) => ({ n, key: ((n * 7919) % 5000).toString(36) }));
+      text = JSON.stringify(JSON.parse(JSON.stringify(items)).sort((a, b) => a.key.localeCompare(b.key)));
+    }
+    return text.length > 0;
+  };
+
+  const layout = () => {
+    const stage = document.getElementById("stage");
+    stage.innerHTML = "<span style='display:inline-block;padding:2px'>arena</span> ".repeat(3000);
+    let height = 0;
+    for (let i = 0; i < 30; i++) {
+      stage.style.width = `${500 + i * 10}px`;
+      height += stage.offsetHeight; // forces a new layout
+    }
+    stage.innerHTML = "";
+    return height > 0;
+  };
+
+  const canvas = () => {
+    const element = document.createElement("canvas");
+    element.width = element.height = 512;
+    const context = element.getContext("2d");
+    let painted = 0;
+    for (let frame = 0; frame < 10; frame++) {
+      for (let i = 0; i < 2000; i++) {
+        context.fillStyle = `hsl(${i % 360}, 70%, 50%)`;
+        context.beginPath();
+        context.arc((i * 37) % 512, (i * 91) % 512, 12, 0, 2 * Math.PI);
+        context.fill();
+      }
+      context.fillText("arena", 10, 10);
+      painted += context.getImageData(256, 256, 1, 1).data[3]; // forces the drawing to happen
+    }
+    return painted > 0;
+  };
+
+  // Milliseconds, or null where the engine does not really do the work.
+  const measure = async (work) => {
+    const times = [];
+    for (let round = 0; round < ROUNDS; round++) {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      const start = performance.now();
+      try {
+        if (!work()) return null;
+      } catch {
+        return null;
+      }
+      times.push(performance.now() - start);
+    }
+    return times.sort((a, b) => a - b)[Math.floor(ROUNDS / 2)];
+  };
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const signals = { script_ms: await measure(script), layout_ms: await measure(layout), canvas_ms: await measure(canvas) };
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(signals) });
+    document.getElementById("status").textContent = `${await response.text()} ${JSON.stringify(signals)}`;
+  }
+  main();
+</script>

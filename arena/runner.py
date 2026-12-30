@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from pathlib import Path
 
 import yaml
@@ -21,6 +21,7 @@ CONNECTORS = ROOT / "connectors"
 BASE_IMAGE = "arena-base"
 SERVER_IMAGE = "arena-server"
 LAUNCH_TIMEOUT = 60
+PERFORMANCE = "performance"  # category of the tests that measure instead of judging
 IP_ADDRESS = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b(?:[0-9a-f]{1,4}:){3,}[0-9a-f:]+", re.IGNORECASE)
 
 
@@ -216,7 +217,9 @@ def run_test(server: Server, connector: str, test_name: str, test: dict, browser
     process = ConnectorProcess(connector, server)
     try:
         result["library_version"] = process.call("hello", LAUNCH_TIMEOUT)["library_version"]
+        started = time.monotonic()
         result.update(process.call("launch", LAUNCH_TIMEOUT, headless=mode == "headless", browser=browser) or {})
+        metrics = {"launch_seconds": round(time.monotonic() - started, 2)}
         for step in test["steps"]:
             ((op, value),) = step.items()
             args = dict(value) if isinstance(value, dict) else {"url" if op == "goto" else "selector": value}
@@ -229,9 +232,15 @@ def run_test(server: Server, connector: str, test_name: str, test: dict, browser
             result["excerpt"] = excerpt(text)
         else:
             signals = wait_for_signals(server, run, timeout)
+        with suppress(ConnectorError):  # a connector may not implement `metrics`
+            metrics |= process.call("metrics", timeout) or {}
+        result["metrics"] = metrics
         process.call("close", timeout)
-        reasons = judge(test_name, signals)
-        result.update(verdict="detected" if reasons else "human", reasons=reasons)
+        if test["category"] == PERFORMANCE:
+            result["verdict"] = "measured"
+        else:
+            reasons = judge(test_name, signals)
+            result.update(verdict="detected" if reasons else "human", reasons=reasons)
         if not external:
             result["signals"] = signals
     except ConnectorError as exc:

@@ -12,6 +12,7 @@ uv run arena serve                  # open the tests in your own browser
 uv run arena run                    # headed (on Xvfb) where supported, once per test
 uv run arena run --mode all         # headed and headless
 uv run arena run --external         # also visit the external websites
+uv run arena report                 # ranking from the latest results
 uv run arena run --mode headless --runs 5
 ```
 
@@ -34,6 +35,17 @@ Raw results are saved in `results/`.
 | known-browser | the user agent is not the one of a known browser |
 
 A test must not flag a normal browser: check new ones with `arena serve`.
+
+### Performance and ranking
+
+Every run records the launch time and the peak memory and CPU time of the connector's container (library
+and browser together). The `performance` test does the same fixed JavaScript, layout and canvas work
+in every browser, three times by default.
+
+`arena report` orders the entries by local tests passed, then by websites passed (only if all entries
+visited the same ones), and breaks ties with performance: the `Cost` column is the geometric mean of
+memory, CPU time and render time, relative to the best entry (1.0 is the best). Engines that do not render
+have no render time and go last in a tie. Compare results from one machine only; they are not portable.
 
 ### External websites
 

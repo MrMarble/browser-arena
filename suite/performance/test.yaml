@@ -1,0 +1,6 @@
+category: performance
+steps:
+  - goto: $page
+timeout: 60
+# Timings are noisy: the report takes the median.
+runs: 3

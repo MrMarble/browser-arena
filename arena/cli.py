@@ -5,8 +5,9 @@ import sys
 import time
 from contextlib import suppress
 from datetime import UTC, datetime
+from pathlib import Path
 
-from . import runner, server
+from . import report, runner, server
 
 EXTERNAL_PAUSE = 10  # seconds between visits to external websites
 
@@ -45,6 +46,14 @@ def serve_manually(port: int) -> None:
         httpd.serve_forever()
 
 
+def print_report(files: list[Path]) -> None:
+    files = files or sorted((runner.ROOT / "results").glob("*.json"))[-1:]
+    if not files:
+        sys.exit("no results yet: run `arena run` first")
+    results = [result for file in sorted(files) for result in json.loads(file.read_text())]
+    print(report.markdown(report.collect(results)))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="arena")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -62,12 +71,16 @@ def main() -> None:
     )
     run.add_argument("--runs", type=positive, default=1, help="runs per test (default: 1)")
     run.add_argument("--external", action="store_true", help="also visit the external websites")
+    ranking = commands.add_parser("report", help="ranking from the results of previous runs")
+    ranking.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
     serve = commands.add_parser("serve", help="manual mode: open the tests in your own browser")
     serve.add_argument("--port", type=positive, default=8000)
     args = parser.parse_args()
 
     if args.command == "serve":
         return serve_manually(args.port)
+    if args.command == "report":
+        return print_report(args.files)
 
     connectors, tests = runner.load_connectors(), runner.load_tests()
 
@@ -93,7 +106,7 @@ def main() -> None:
             modes = select_modes(connectors[connector]["modes"], args.mode)
             supported = [b for b in connectors[connector]["browsers"] if b in browsers]
             for test, browser, mode in itertools.product(selected_tests, supported, modes):
-                for attempt in range(1, args.runs + 1):
+                for attempt in range(1, max(args.runs, tests[test].get("runs", 1)) + 1):
                     result = runner.run_test(server, connector, test, tests[test], browser, mode)
                     results.append(result | {"attempt": attempt})
                     if result["external"]:

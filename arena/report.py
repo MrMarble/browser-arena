@@ -1,0 +1,83 @@
+"""Ranking from raw results: tests passed first, performance to break ties."""
+
+import math
+from collections import defaultdict
+from statistics import median
+
+from .runner import PERFORMANCE
+
+# What breaks a tie, all of them "lower is better". Taken from the performance test only, so that every
+# entry is compared on the same work.
+TIEBREAKERS = ("memory_mb", "cpu_seconds", "render_ms")
+
+
+def measurements(result: dict) -> dict:
+    values = dict(result.get("metrics", {}))
+    parts = [result.get("signals", {}).get(key) for key in ("script_ms", "layout_ms", "canvas_ms")]
+    if all(part is not None for part in parts):
+        values["render_ms"] = sum(parts)
+    return values
+
+
+def collect(results: list[dict]) -> list[dict]:
+    """One row per connector, browser and mode. Later results of the same test replace earlier files."""
+    attempts = defaultdict(dict)
+    for result in results:
+        key = (result["connector"], result.get("browser"), result.get("mode"))
+        attempts[key].setdefault(result["test"], {})[result.get("attempt", 1)] = result
+    rows = []
+    for (connector, browser, mode), tests in attempts.items():
+        row = {"connector": connector, "browser": browser, "mode": mode, "local": [0, 0], "web": [0, 0]}
+        measured = defaultdict(list)
+        for runs in tests.values():
+            values = list(runs.values())
+            if values[0]["category"] == PERFORMANCE:
+                for result in values:
+                    for name, value in measurements(result).items():
+                        measured[name].append(value)
+                continue
+            score = row["web" if values[0].get("external") else "local"]
+            score[0] += all(result["verdict"] == "human" for result in values)  # passed
+            score[1] += 1
+        row.update({name: median(values) for name, values in measured.items()})
+        rows.append(row)
+    return rows
+
+
+def rank(rows: list[dict]) -> list[dict]:
+    best = {name: min((row[name] for row in rows if name in row), default=0) for name in TIEBREAKERS}
+    for row in rows:
+        if all(name in row for name in TIEBREAKERS):
+            # Geometric mean of the ratios to the best entry: 1.0 is the best at everything.
+            row["cost"] = math.prod(row[name] / best[name] for name in TIEBREAKERS) ** (1 / len(TIEBREAKERS))
+    # Websites only count when every entry visited the same number of them.
+    web = len({row["web"][1] for row in rows}) == 1
+
+    def key(row):
+        def share(score):
+            return score[0] / score[1] if score[1] else 0
+
+        passed = (-share(row["local"]), -row["local"][1], -share(row["web"]) if web else 0)
+        return (*passed, row.get("cost", math.inf))
+
+    return sorted(rows, key=key)
+
+
+def markdown(rows: list[dict]) -> str:
+    def cell(row, name, form):
+        return format(row[name], form) if name in row else "-"
+
+    def score(passed_total):
+        return "{}/{}".format(*passed_total) if passed_total[1] else "-"
+
+    lines = [
+        "| # | Connector | Browser | Mode | Local | Web | Memory MB | CPU s | Render ms | Launch s | Cost |",
+        "|--:|---|---|---|--:|--:|--:|--:|--:|--:|--:|",
+    ]
+    for position, row in enumerate(rank(rows), 1):
+        lines.append(
+            f"| {position} | {row['connector']} | {row['browser']} | {row['mode']} | {score(row['local'])} "
+            f"| {score(row['web'])} | {cell(row, 'memory_mb', '.0f')} | {cell(row, 'cpu_seconds', '.1f')} "
+            f"| {cell(row, 'render_ms', '.0f')} | {cell(row, 'launch_seconds', '.1f')} | {cell(row, 'cost', '.2f')} |"
+        )
+    return "\n".join(lines)

@@ -4,6 +4,8 @@ import json
 import os
 import sys
 
+from arena.usage import Usage
+
 PROTOCOL_VERSION = 1
 OPERATIONS = ("launch", "goto", "click", "type", "wait", "text", "html", "close")
 
@@ -26,6 +28,7 @@ class Connector:
         os.dup2(2, 1)
         sys.stdout = sys.stderr
 
+        self.usage = Usage()
         for line in sys.stdin:
             request = json.loads(line)
             reply = {"id": request["id"], "ok": True}
@@ -46,6 +49,8 @@ class Connector:
                 "library_version": self.library_version(),
                 "operations": [o for o in OPERATIONS if hasattr(self, o)],
             }
+        if op == "metrics":
+            return self.usage.read()
         handler = getattr(self, op, None) if op in OPERATIONS else None
         if handler is None:
             raise Unsupported
