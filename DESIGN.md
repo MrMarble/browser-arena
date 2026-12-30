@@ -68,6 +68,7 @@ The browser is one more dimension of the matrix:
 | `default` | The one the library itself installs (only if it ships one) |
 | `chrome`, `chromium` | Installed in the base image, the same for every connector |
 | `firefox` | Whatever the library supports (Playwright uses its own build) |
+| `stealth` | A separate stealth build of an engine (Obscura) |
 
 Chrome and Chromium versions are not pinned: each result records the one used.
 
@@ -75,6 +76,7 @@ Chrome and Chromium versions are not pinned: each result records the one used.
 
 - The connector uses the API that the library's documentation recommends.
 - It adds no patches, flags or tricks of its own.
+- The one exception is what Docker itself requires: the Chromium sandbox is off. Playwright and Patchright do that by default; nodriver (`sandbox=False`) and Moltskin (a `--no-sandbox` wrapper) need it set explicitly.
 - A variant (for example, with a humanized mouse) is a separate ranking entry, with its own name.
 
 `arena check <connector>` will verify that a connector follows the protocol.
@@ -150,7 +152,7 @@ arena report                        # generate the ranking
 ## 8. Scoring and ranking
 
 - Each test runs once by default (`--runs N`); the default will be raised later.
-- By default only headed runs, on Xvfb. headless is still supported (`--mode`) and the main ranking is the headed one.
+- By default only headed runs, on Xvfb; headless-only engines run headless. `--mode` selects otherwise, and the main ranking is the headed one. How headless-only engines appear in it is still open.
 - Score per category, browser and mode: `human / (human + detected)`.
 - **Coverage** (tests with a verdict over the total) is shown next to the score, so that skipping tests does not raise it.
 - No global score in the first version.

@@ -1,0 +1,4 @@
+name: moltskin
+# Ships its own patched Chromium.
+browsers: [default]
+modes: [headless, headed]

@@ -1,0 +1,4 @@
+name: lightpanda
+# Its own engine, headless only.
+browsers: [default]
+modes: [headless]

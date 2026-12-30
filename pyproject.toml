@@ -17,7 +17,10 @@ packages = ["arena"]
 
 [dependency-groups]
 dev = [
+    "lightpanda==1.0.11",
+    "moltskin",
     "nodriver==0.50.99",
+    "patchright==1.66.1",
     "playwright==1.66.1",
     "ruff>=0.17.8",
     "ty>=1.5.0",
@@ -33,3 +36,6 @@ select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
 [tool.ty.src]
 # Library versions in the dev group must match each connector's requirements.txt.
 include = ["arena", "connectors", "suite"]
+
+[tool.uv.sources]
+moltskin = { url = "https://github.com/yushui2022/Moltskin-Browser/archive/12c6a17884ab90de55889757483751b16888134f.tar.gz" }

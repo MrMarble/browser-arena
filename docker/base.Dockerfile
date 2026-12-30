@@ -6,5 +6,3 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends /tmp/chrome.deb \
  && rm -rf /tmp/chrome.deb /var/lib/apt/lists/*
 ENV LANG=C.UTF-8 TZ=UTC PYTHONUNBUFFERED=1 PYTHONPATH=/opt/arena
-COPY arena /opt/arena/arena
-COPY suite /opt/arena/suite

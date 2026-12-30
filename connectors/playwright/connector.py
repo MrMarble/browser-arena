@@ -4,10 +4,10 @@ from importlib.metadata import version
 
 from playwright.sync_api import sync_playwright
 
-from arena.connector import Connector
+from arena.playwright_page import PlaywrightPageConnector
 
 
-class Playwright(Connector):
+class Playwright(PlaywrightPageConnector):
     name = "playwright"
 
     def library_version(self):
@@ -23,24 +23,6 @@ class Playwright(Connector):
         )
         self.page = self.browser.new_page()
         return {"browser_version": self.browser.version}
-
-    def goto(self, url):
-        self.page.goto(url)
-
-    def click(self, selector):
-        self.page.click(selector)
-
-    def type(self, selector, text):
-        self.page.locator(selector).press_sequentially(text)
-
-    def wait(self, selector=None, seconds=None):
-        if selector:
-            self.page.wait_for_selector(selector)
-        elif seconds is not None:
-            self.page.wait_for_timeout(seconds * 1000)
-
-    def text(self, selector):
-        return self.page.locator(selector).inner_text()
 
     def close(self):
         self.browser.close()

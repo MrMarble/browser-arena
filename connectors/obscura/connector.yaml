@@ -1,0 +1,4 @@
+name: obscura
+# Its own engine, headless only. `stealth` is the stealth build run with --stealth.
+browsers: [default, stealth]
+modes: [headless]

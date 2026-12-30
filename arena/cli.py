@@ -15,6 +15,12 @@ def select(available: dict, wanted: list[str] | None, kind: str) -> list[str]:
     return wanted
 
 
+def select_modes(supported: list[str], wanted: str | None) -> list[str]:
+    if wanted is None:
+        return ["headed"] if "headed" in supported else supported
+    return [m for m in supported if wanted in ("all", m)]
+
+
 def positive(value: str) -> int:
     number = int(value)
     if number < 1:
@@ -33,7 +39,9 @@ def main() -> None:
     run.add_argument("-t", "--test", action="append")
     run.add_argument("-b", "--browser", action="append")
     run.add_argument(
-        "--mode", choices=["headed", "headless", "all"], default="headed", help="default: headed (on Xvfb)"
+        "--mode",
+        choices=["headed", "headless", "all"],
+        help="default: headed (on Xvfb), or headless for connectors that only support it",
     )
     run.add_argument("--runs", type=positive, default=1, help="runs per test (default: 1)")
     args = parser.parse_args()
@@ -57,7 +65,7 @@ def main() -> None:
     results = []
     with runner.test_server() as server:
         for connector in selected:
-            modes = [m for m in connectors[connector]["modes"] if args.mode in ("all", m)]
+            modes = select_modes(connectors[connector]["modes"], args.mode)
             supported = [b for b in connectors[connector]["browsers"] if b in browsers]
             for test, browser, mode in itertools.product(selected_tests, supported, modes):
                 for attempt in range(1, args.runs + 1):

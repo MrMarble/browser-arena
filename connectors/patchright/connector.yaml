@@ -1,0 +1,4 @@
+name: patchright
+# Patchright only patches Chromium-based browsers.
+browsers: [default, chrome, chromium]
+modes: [headless, headed]

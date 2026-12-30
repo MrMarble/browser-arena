@@ -1,0 +1,2 @@
+lightpanda==1.0.11
+playwright==1.66.1

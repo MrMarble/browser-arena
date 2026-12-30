@@ -1,0 +1,3 @@
+# v1.0.21 (PyPI is several releases behind).
+moltskin @ https://github.com/yushui2022/Moltskin-Browser/archive/12c6a17884ab90de55889757483751b16888134f.tar.gz
+playwright==1.66.1

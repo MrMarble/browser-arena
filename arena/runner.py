@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "suite"
 CONNECTORS = ROOT / "connectors"
 BASE_IMAGE = "arena-base"
+SERVER_IMAGE = "arena-server"
 LAUNCH_TIMEOUT = 60
 
 
@@ -45,9 +46,16 @@ def docker(*args: str) -> str:
 
 
 def build(connectors: list[str]) -> None:
-    subprocess.run(["docker", "build", "-t", BASE_IMAGE, "-f", ROOT / "docker/base.Dockerfile", ROOT], check=True)
+    docker_build(BASE_IMAGE, ROOT / "docker", "-f", ROOT / "docker/base.Dockerfile")
+    # Images take the `arena` package from a named context, as their last layer.
+    arena = ("--build-context", f"arena={ROOT / 'arena'}")
+    docker_build(SERVER_IMAGE, ROOT / "docker", "-f", ROOT / "docker/server.Dockerfile", *arena)
     for name in connectors:
-        subprocess.run(["docker", "build", "-t", image_name(name), CONNECTORS / name], check=True)
+        docker_build(image_name(name), CONNECTORS / name, *arena)
+
+
+def docker_build(image: str, context: Path, *args: str | Path) -> None:
+    subprocess.run(["docker", "build", "-t", image, *args, context], check=True)
 
 
 class Server:
@@ -78,10 +86,7 @@ def test_server():
         "127.0.0.1::8000",
         "-v",
         f"{SUITE}:/opt/arena/suite:ro",
-        BASE_IMAGE,
-        "python",
-        "-m",
-        "arena.server",
+        SERVER_IMAGE,
     )
     try:
         url = "http://" + docker("port", name, "8000/tcp").splitlines()[0]
