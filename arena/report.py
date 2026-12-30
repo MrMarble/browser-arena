@@ -1,14 +1,20 @@
 """Ranking from raw results: tests passed first, performance to break ties."""
 
+import json
 import math
+import re
 from collections import defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
 from statistics import median
 
-from .runner import PERFORMANCE
+from .runner import PERFORMANCE, redact
 
 # What breaks a tie, all of them "lower is better". Taken from the performance test only, so that every
 # entry is compared on the same work.
 TIEBREAKERS = ("memory_mb", "cpu_seconds", "render_ms")
+VERDICTS = ("human", "unsupported", "detected", "error")  # from best to worst
+URL_QUERY = re.compile(r"\?\S+")
 
 
 def measurements(result: dict) -> dict:
@@ -19,6 +25,20 @@ def measurements(result: dict) -> dict:
     return values
 
 
+def summary(test: str, attempts: list[dict]) -> dict:
+    """What is published about a test: no signals and no page text, which can describe the machine."""
+    worst = max(attempts, key=lambda result: VERDICTS.index(result["verdict"]))
+    # Only the first line of an error: the rest is a call log with URLs.
+    reasons = worst.get("reasons") or [redact(line) for line in worst.get("error", "").splitlines()[:1]]
+    return {
+        "test": test,
+        "category": worst["category"],
+        "external": bool(worst.get("external")),
+        "verdict": worst["verdict"],
+        "reasons": [URL_QUERY.sub("", reason) for reason in reasons],
+    }
+
+
 def collect(results: list[dict]) -> list[dict]:
     """One row per connector, browser and mode. Later results of the same test replace earlier files."""
     attempts = defaultdict(dict)
@@ -27,10 +47,13 @@ def collect(results: list[dict]) -> list[dict]:
         attempts[key].setdefault(result["test"], {})[result.get("attempt", 1)] = result
     rows = []
     for (connector, browser, mode), tests in attempts.items():
-        row = {"connector": connector, "browser": browser, "mode": mode, "local": [0, 0], "web": [0, 0]}
+        row: dict = {"connector": connector, "browser": browser, "mode": mode, "local": [0, 0], "web": [0, 0]}
         measured = defaultdict(list)
-        for runs in tests.values():
+        summaries = []
+        for name, runs in sorted(tests.items()):
             values = list(runs.values())
+            for result in values:
+                row.update({key: result[key] for key in ("library_version", "browser_version") if key in result})
             if values[0]["category"] == PERFORMANCE:
                 for result in values:
                     for name, value in measurements(result).items():
@@ -39,7 +62,8 @@ def collect(results: list[dict]) -> list[dict]:
             score = row["web" if values[0].get("external") else "local"]
             score[0] += all(result["verdict"] == "human" for result in values)  # passed
             score[1] += 1
-        row.update({name: median(values) for name, values in measured.items()})
+            summaries.append(summary(name, values))
+        row.update({name: median(values) for name, values in measured.items()}, tests=summaries)
         rows.append(row)
     return rows
 
@@ -81,3 +105,12 @@ def markdown(rows: list[dict]) -> str:
             f"| {cell(row, 'render_ms', '.0f')} | {cell(row, 'launch_seconds', '.1f')} | {cell(row, 'cost', '.2f')} |"
         )
     return "\n".join(lines)
+
+
+def site(results: list[dict], out: Path) -> None:
+    """The static website: a page that draws `data.json`."""
+    data = {"generated": f"{datetime.now(UTC):%Y-%m-%d}", "entries": rank(collect(results))}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "data.json").write_text(json.dumps(data, indent=1) + "\n")
+    (out / "index.html").write_text((Path(__file__).parent / "site.html").read_text())
+    (out / ".nojekyll").touch()

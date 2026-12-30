@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>browser-arena: which automation browsers get detected</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d8d8d2, #33353a); --dim: light-dark(#60605a, #a0a29c);
+          --good: light-dark(#1a6b34, #6fcf8a); --bad: light-dark(#a8261d, #ff8a7a); --odd: light-dark(#85600a, #e2b75a); }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 22px; margin: 0; } h2 { font-size: 16px; margin-top: 32px; }
+  p, li { max-width: 75ch; } .dim { color: var(--dim); }
+  label { margin-right: 16px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { font-weight: 600; } td.name, th.name { text-align: left; }
+  tr.entry { cursor: pointer; } tr.entry:hover { background: light-dark(#f2f2ec, #1f2125); }
+  tr.detail td { text-align: left; white-space: normal; padding-left: 40px; }
+  tr.detail ul { margin: 4px 0; padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  tr.entry button { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .human { color: var(--good); } .detected, .error { color: var(--bad); } .unsupported { color: var(--odd); }
+</style>
+<h1>browser-arena</h1>
+<p>Browser automation libraries and patched browsers against bot detection tests.
+  <span class="dim" id="generated"></span></p>
+<p><label>Mode <select id="mode"><option value="">all</option><option>headed</option><option>headless</option></select></label>
+  <label>Search <input id="search" type="search" placeholder="connector or browser"></label></p>
+<div class="scroll"><table>
+  <thead><tr><th>#</th><th class="name">Connector</th><th class="name">Browser</th><th class="name">Mode</th>
+    <th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table></div>
+<p class="dim" id="empty" hidden>No entry matches.</p>
+<h2>How to read it</h2>
+<ul>
+  <li>Entries are ordered by local tests passed, then by websites passed (only when all entries visited the
+    same number of them). Ties are broken by performance.</li>
+  <li><b>Cost</b> is the geometric mean of memory, CPU time and render time in one fixed workload, relative to
+    the best entry: 1.0 would be the best at all three. Small differences are noise. Engines that do not render
+    have no cost.</li>
+  <li>Every library runs as its documentation says, in a container without a GPU. playwright-stealth has one
+    change: its random <code>accept-encoding</code> header is dropped, as it stops pages from loading.
+    cloakbrowser is its last release without a license key, with an older browser.</li>
+  <li>Website results depend on the IP address of the machine and change from day to day.</li>
+  <li>Select an entry to see each test and why it was flagged.</li>
+</ul>
+<script>
+  // Every value is written as text: reasons can quote third-party pages.
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  const number = (value, digits) => (value === undefined ? "-" : value.toFixed(digits));
+  const score = ([passed, total]) => (total ? `${passed}/${total}` : "-");
+
+  function detail(entry) {
+    const row = el("tr", undefined, "detail");
+    const cell = row.appendChild(el("td"));
+    cell.colSpan = 11;
+    cell.append(el("div", `library ${entry.library_version ?? "?"}, browser ${entry.browser_version ?? "?"}`, "dim"));
+    const list = cell.appendChild(el("ul"));
+    for (const test of entry.tests) {
+      const item = list.appendChild(el("li"));
+      const reasons = test.reasons.length ? `: ${test.reasons.join("; ")}` : "";
+      item.append(`${test.test} `, el("span", test.verdict + reasons, test.verdict));
+    }
+    return row;
+  }
+
+  function draw(entries) {
+    const mode = document.getElementById("mode").value;
+    const search = document.getElementById("search").value.toLowerCase();
+    const body = document.getElementById("rows");
+    body.replaceChildren();
+    entries.forEach((entry, index) => {
+      if (mode && entry.mode !== mode) return;
+      if (!`${entry.connector} ${entry.browser}`.toLowerCase().includes(search)) return;
+      const row = body.appendChild(el("tr", undefined, "entry"));
+      row.append(el("td", index + 1));
+      const name = row.appendChild(el("td", undefined, "name"));
+      const button = name.appendChild(el("button", entry.connector));
+      button.setAttribute("aria-expanded", "false");
+      row.append(el("td", entry.browser, "name"), el("td", entry.mode, "name"));
+      for (const value of [score(entry.local), score(entry.web), number(entry.memory_mb, 0),
+                           number(entry.cpu_seconds, 1), number(entry.render_ms, 0),
+                           number(entry.launch_seconds, 1), number(entry.cost, 2)]) {
+        row.append(el("td", value));
+      }
+      let open;
+      row.addEventListener("click", () => {
+        if (open) open.remove(), (open = null);
+        else row.after((open = detail(entry)));
+        button.setAttribute("aria-expanded", String(Boolean(open)));
+      });
+    });
+    document.getElementById("empty").hidden = body.childElementCount > 0;
+  }
+
+  fetch("data.json")
+    .then((response) => response.json())
+    .then(({ generated, entries }) => {
+      document.getElementById("generated").textContent = `Updated ${generated}.`;
+      document.getElementById("mode").addEventListener("change", () => draw(entries));
+      document.getElementById("search").addEventListener("input", () => draw(entries));
+      draw(entries);
+    })
+    .catch(() => {
+      document.getElementById("generated").textContent = "Could not load data.json (serve this folder over HTTP).";
+    });
+</script>
+</html>

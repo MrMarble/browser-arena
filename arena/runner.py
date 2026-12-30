@@ -54,7 +54,11 @@ def judge_page(test: dict, text: str, html: str) -> list[str]:
 
 def excerpt(text: str) -> str:
     """Start of a page, to debug verdicts. IP addresses are removed, as results are meant to be published."""
-    return IP_ADDRESS.sub("[ip]", " ".join(text.split()))[:200]
+    return redact(" ".join(text.split()))[:200]
+
+
+def redact(text: str) -> str:
+    return IP_ADDRESS.sub("[ip]", text)
 
 
 def image_name(connector: str) -> str:

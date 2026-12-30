@@ -148,6 +148,7 @@ arena run -c patchright -t cdp-leak --mode headless
 arena check patchright              # validate the connector
 arena serve                         # manual mode
 arena report                        # generate the ranking
+arena site                          # static website (GitHub Pages, from docs/)
 ```
 
 ## 8. Scoring and ranking

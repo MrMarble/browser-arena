@@ -46,12 +46,15 @@ def serve_manually(port: int) -> None:
         httpd.serve_forever()
 
 
-def print_report(files: list[Path]) -> None:
+def read_results(files: list[Path]) -> list[dict]:
     files = files or sorted((runner.ROOT / "results").glob("*.json"))[-1:]
     if not files:
         sys.exit("no results yet: run `arena run` first")
-    results = [result for file in sorted(files) for result in json.loads(file.read_text())]
-    print(report.markdown(report.collect(results)))
+    return [result for file in sorted(files) for result in json.loads(file.read_text())]
+
+
+def print_report(files: list[Path]) -> None:
+    print(report.markdown(report.collect(read_results(files))))
 
 
 def main() -> None:
@@ -73,6 +76,9 @@ def main() -> None:
     run.add_argument("--external", action="store_true", help="also visit the external websites")
     ranking = commands.add_parser("report", help="ranking from the results of previous runs")
     ranking.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
+    website = commands.add_parser("site", help="static website with the ranking")
+    website.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
+    website.add_argument("--out", type=Path, default=runner.ROOT / "docs", help="default: docs/")
     serve = commands.add_parser("serve", help="manual mode: open the tests in your own browser")
     serve.add_argument("--port", type=positive, default=8000)
     args = parser.parse_args()
@@ -81,6 +87,10 @@ def main() -> None:
         return serve_manually(args.port)
     if args.command == "report":
         return print_report(args.files)
+    if args.command == "site":
+        report.site(read_results(args.files), args.out)
+        print(f"website written to {args.out}")
+        return
 
     connectors, tests = runner.load_connectors(), runner.load_tests()
 

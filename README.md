@@ -13,6 +13,7 @@ uv run arena run                    # headed (on Xvfb) where supported, once per
 uv run arena run --mode all         # headed and headless
 uv run arena run --external         # also visit the external websites
 uv run arena report                 # ranking from the latest results
+uv run arena site                   # static website with the ranking, in docs/
 uv run arena run --mode headless --runs 5
 ```
 
@@ -46,6 +47,13 @@ in every browser, three times by default.
 visited the same ones), and breaks ties with performance: the `Cost` column is the geometric mean of
 memory, CPU time and render time, relative to the best entry (1.0 is the best). Engines that do not render
 have no render time and go last in a tie. Compare results from one machine only; they are not portable.
+
+### Website
+
+`arena site [result files]` writes `docs/`: a page and the `data.json` it draws. Only the ranking, versions
+and each test's verdict and reasons are published, not the signals or page text. To publish it with GitHub
+Pages, commit `docs/` and choose "Deploy from a branch", folder `/docs`, in the repository settings. To look
+at it locally: `python3 -m http.server -d docs`.
 
 ### External websites
 
