@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>engine features</title>
+<p id="status">running</p>
+<script>
+  // A probe that throws or hangs yields null, so that the signals are always sent.
+  const probe = (fn) =>
+    Promise.race([
+      new Promise((resolve) => resolve(fn())),
+      new Promise((resolve) => setTimeout(resolve, 3000, null)),
+    ]).catch(() => null);
+
+  const canvas = () => {
+    const context = document.createElement("canvas").getContext("2d");
+    context.fillStyle = "rgb(200, 100, 50)";
+    context.fillRect(0, 0, 10, 10);
+    return Array.from(context.getImageData(5, 5, 1, 1).data);
+  };
+
+  const textWidths = () => {
+    const context = document.createElement("canvas").getContext("2d");
+    return ["iiiiiiii", "WWWWWWWW"].map((text) => context.measureText(text).width);
+  };
+
+  // Widths of a fixed-size box and of two inline texts, as laid out by the engine.
+  const layout = () => {
+    const box = document.body.appendChild(document.createElement("div"));
+    box.style.width = "123px";
+    const inline = ["iiiiiiii", "WWWWWWWW"].map((text) => {
+      const span = document.body.appendChild(document.createElement("span"));
+      span.textContent = text;
+      return span.getBoundingClientRect().width;
+    });
+    return { box: box.getBoundingClientRect().width, inline };
+  };
+
+  const audioPeak = async () => {
+    const context = new OfflineAudioContext(1, 4410, 44100);
+    const oscillator = context.createOscillator();
+    oscillator.connect(context.destination);
+    oscillator.start();
+    const buffer = await context.startRendering();
+    return buffer.getChannelData(0).reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);
+  };
+
+  const collect = async () => ({
+    userAgent: navigator.userAgent,
+    canvas: await probe(canvas),
+    textWidths: await probe(textWidths),
+    layout: await probe(layout),
+    audioPeak: await probe(audioPeak),
+    chromeObject: typeof window.chrome === "object",
+    userAgentData: "userAgentData" in navigator,
+    plugins: navigator.plugins?.length ?? 0,
+    // Recorded only: WebGL depends on the GPU of the machine, not on the library.
+    webgl: await probe(() => Boolean(document.createElement("canvas").getContext("webgl"))),
+  });
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(await collect()) });
+    document.getElementById("status").textContent = await response.text();
+  }
+  main();
+</script>

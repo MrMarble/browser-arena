@@ -8,12 +8,25 @@ Requires Docker and [uv](https://docs.astral.sh/uv/).
 ```sh
 uv run arena build                  # build the images
 uv run arena list                   # list connectors and tests
+uv run arena serve                  # open the tests in your own browser
 uv run arena run                    # headed (on Xvfb) where supported, once per test
 uv run arena run --mode all         # headed and headless
 uv run arena run --mode headless --runs 5
 ```
 
 Raw results are saved in `results/`.
+
+## Tests
+
+| Test | Flags a browser when |
+|---|---|
+| navigator-webdriver | `navigator.webdriver` is true |
+| headless-ua | the user agent or client hints say headless |
+| consistency | window, iframe and worker report different values |
+| engine-features | canvas, layout or audio do not work, or a "Chrome" lacks Chrome features |
+| http-headers | request headers are missing or contradict JavaScript |
+
+A test must not flag a normal browser: check new ones with `arena serve`.
 
 ## Connectors
 

@@ -2,9 +2,10 @@ import argparse
 import itertools
 import json
 import sys
+from contextlib import suppress
 from datetime import UTC, datetime
 
-from . import runner
+from . import runner, server
 
 
 def select(available: dict, wanted: list[str] | None, kind: str) -> list[str]:
@@ -28,6 +29,19 @@ def positive(value: str) -> int:
     return number
 
 
+def serve_manually(port: int) -> None:
+    def report(test: str, signals: dict) -> str:
+        reasons = runner.judge(test, signals)
+        verdict = f"detected: {'; '.join(reasons)}" if reasons else "human"
+        print(f"{test:<22} {verdict}")
+        return verdict
+
+    server.Handler.report = staticmethod(report)
+    print(f"open http://localhost:{port}/ (Ctrl+C to stop)")
+    with server.ThreadingHTTPServer(("127.0.0.1", port), server.Handler) as httpd, suppress(KeyboardInterrupt):
+        httpd.serve_forever()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="arena")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -44,7 +58,12 @@ def main() -> None:
         help="default: headed (on Xvfb), or headless for connectors that only support it",
     )
     run.add_argument("--runs", type=positive, default=1, help="runs per test (default: 1)")
+    serve = commands.add_parser("serve", help="manual mode: open the tests in your own browser")
+    serve.add_argument("--port", type=positive, default=8000)
     args = parser.parse_args()
+
+    if args.command == "serve":
+        return serve_manually(args.port)
 
     connectors, tests = runner.load_connectors(), runner.load_tests()
 
@@ -71,9 +90,10 @@ def main() -> None:
                 for attempt in range(1, args.runs + 1):
                     result = runner.run_test(server, connector, test, tests[test], browser, mode)
                     results.append(result | {"attempt": attempt})
+                    detail = result.get("error") or "; ".join(result.get("reasons", []))
                     print(
                         f"{connector:<12} {browser:<9} {mode:<9} {test:<22} {result['verdict']}"
-                        + (f"  ({result['error']})" if "error" in result else "")
+                        + (f"  ({detail})" if detail else "")
                     )
 
     if not results:

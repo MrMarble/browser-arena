@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>window, iframe and worker consistency</title>
+<p id="status">running</p>
+<script>
+  // A probe that throws or hangs yields null, so that the signals are always sent.
+  const probe = (fn) =>
+    Promise.race([
+      new Promise((resolve) => resolve(fn())),
+      new Promise((resolve) => setTimeout(resolve, 3000, null)),
+    ]).catch(() => null);
+
+  // Runs `fn` inside a dedicated worker and returns its result.
+  const inWorker = (fn) =>
+    new Promise((resolve, reject) => {
+      const source = `(${fn})().then((value) => postMessage(value))`;
+      const worker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+      worker.onmessage = (event) => resolve(event.data);
+      worker.onerror = reject;
+    });
+
+  // Self-contained: its source is also sent to the worker.
+  const describe = async () => {
+    let renderer = null;
+    try {
+      const gl = new OffscreenCanvas(1, 1).getContext("webgl");
+      renderer = gl.getParameter(gl.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL);
+    } catch {}
+    return {
+      userAgent: navigator.userAgent,
+      language: navigator.language,
+      languages: navigator.languages.join(","),
+      platform: navigator.platform,
+      hardwareConcurrency: navigator.hardwareConcurrency,
+      deviceMemory: navigator.deviceMemory ?? null,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      webdriver: navigator.webdriver ?? null,
+      renderer,
+    };
+  };
+
+  const inFrame = () => {
+    const frame = document.body.appendChild(document.createElement("iframe"));
+    return frame.contentWindow.eval(`(${describe})()`);
+  };
+
+  const collect = async () => {
+    const window_ = await describe();
+    // Workers have no `webdriver`; leave it out of their comparison.
+    const worker = await probe(() => inWorker(describe));
+    if (worker) delete worker.webdriver;
+    return { window: window_, iframe: await probe(inFrame), worker };
+  };
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(await collect()) });
+    document.getElementById("status").textContent = await response.text();
+  }
+  main();
+</script>

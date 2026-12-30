@@ -1,0 +1,4 @@
+category: network
+steps:
+  - goto: $page
+timeout: 15

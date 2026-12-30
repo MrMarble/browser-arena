@@ -26,6 +26,11 @@ class ConnectorError(Exception):
     pass
 
 
+def judge(test_name: str, signals: dict) -> list[str]:
+    """Reasons why the test rule flags these signals. Empty means `human`."""
+    return runpy.run_path(str(SUITE / test_name / "rule.py"))["check"](signals)
+
+
 def image_name(connector: str) -> str:
     return f"arena-{connector}"
 
@@ -182,8 +187,8 @@ def run_test(server: Server, connector: str, test_name: str, test: dict, browser
                 raise ConnectorError("no signals received from the page")
             time.sleep(0.2)
         process.call("close", timeout)
-        detected = runpy.run_path(str(SUITE / test_name / "rule.py"))["detected"](signals)
-        result.update(verdict="detected" if detected else "human", signals=signals)
+        reasons = judge(test_name, signals)
+        result.update(verdict="detected" if reasons else "human", reasons=reasons, signals=signals)
     except ConnectorError as exc:
         result.update(verdict="unsupported" if str(exc) == "unsupported" else "error", error=str(exc))
     except Exception as exc:

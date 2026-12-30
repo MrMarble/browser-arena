@@ -93,7 +93,8 @@ timeout: 15  # seconds
 ```
 
 - The page runs the checks in JS and **sends the signals to the server**. This way the runner does not need `evaluate`, which can give the browser away.
-- The rule that turns signals into a verdict lives next to the page.
+- The rule that turns signals into a verdict lives next to the page. It returns the reasons for a detection; none means `human`.
+- The server adds the headers of the page request to the signals.
 - Each execution uses a unique `run` and a fresh browser.
 
 ### Verdicts
