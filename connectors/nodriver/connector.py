@@ -51,7 +51,11 @@ class Nodriver(Connector):
             self._run(asyncio.sleep(seconds))
 
     def text(self, selector):
-        return self._run(self.tab.select(selector)).text_all
+        # `text_all` would include the source of scripts.
+        return self._run(self._inner_text(selector))
+
+    async def _inner_text(self, selector):
+        return await (await self.tab.select(selector)).apply("(element) => element.innerText")
 
     def close(self):
         self.browser.stop()

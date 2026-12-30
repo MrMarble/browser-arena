@@ -2,6 +2,7 @@
 
 import json
 import queue
+import re
 import runpy
 import subprocess
 import threading
@@ -20,6 +21,7 @@ CONNECTORS = ROOT / "connectors"
 BASE_IMAGE = "arena-base"
 SERVER_IMAGE = "arena-server"
 LAUNCH_TIMEOUT = 60
+IP_ADDRESS = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b(?:[0-9a-f]{1,4}:){3,}[0-9a-f:]+", re.IGNORECASE)
 
 
 class ConnectorError(Exception):
@@ -28,7 +30,26 @@ class ConnectorError(Exception):
 
 def judge(test_name: str, signals: dict) -> list[str]:
     """Reasons why the test rule flags these signals. Empty means `human`."""
-    return runpy.run_path(str(SUITE / test_name / "rule.py"))["check"](signals)
+    rule = SUITE / test_name / "rule.py"
+    if rule.is_file():
+        return runpy.run_path(str(rule))["check"](signals)
+    return judge_page(load_tests()[test_name], signals["text"])
+
+
+def judge_page(test: dict, text: str) -> list[str]:
+    """For external sites: look for the text of the block page, then for the text of the real one."""
+    if blocked := [marker for marker in test["blocked"] if marker in text]:
+        return [f"block page: {blocked[0]}"]
+    if not text.strip() and test.get("blocked_if_empty"):
+        return ["empty block page"]
+    if any(marker in text for marker in test["served"]):
+        return []
+    raise ValueError("unrecognised page")
+
+
+def excerpt(text: str) -> str:
+    """Start of a page, to debug verdicts. IP addresses are removed, as results are meant to be published."""
+    return IP_ADDRESS.sub("[ip]", " ".join(text.split()))[:200]
 
 
 def image_name(connector: str) -> str:
@@ -165,12 +186,29 @@ class ConnectorProcess:
         self.process.wait(timeout=30)
 
 
+def wait_for_signals(server: Server, run: str, timeout: float) -> dict:
+    deadline = time.monotonic() + timeout
+    while (signals := server.signals(run)) is None:
+        if time.monotonic() > deadline:
+            raise ConnectorError("no signals received from the page")
+        time.sleep(0.2)
+    return signals
+
+
 def run_test(server: Server, connector: str, test_name: str, test: dict, browser: str, mode: str) -> dict:
     """Run a test once, with a fresh container and browser."""
     run = uuid.uuid4().hex
     timeout = test.get("timeout", 15)
-    page = f"http://localhost:8000/t/{test_name}?run={run}"
-    result = {"connector": connector, "test": test_name, "category": test["category"], "browser": browser, "mode": mode}
+    external = "url" in test
+    page = test["url"] if external else f"http://localhost:8000/t/{test_name}?run={run}"
+    result = {
+        "connector": connector,
+        "test": test_name,
+        "category": test["category"],
+        "browser": browser,
+        "mode": mode,
+        "external": external,
+    }
     process = ConnectorProcess(connector, server)
     try:
         result["library_version"] = process.call("hello", LAUNCH_TIMEOUT)["library_version"]
@@ -181,14 +219,17 @@ def run_test(server: Server, connector: str, test_name: str, test: dict, browser
             if args.get("url") == "$page":
                 args["url"] = page
             process.call(op, timeout, **args)
-        deadline = time.monotonic() + timeout
-        while (signals := server.signals(run)) is None:
-            if time.monotonic() > deadline:
-                raise ConnectorError("no signals received from the page")
-            time.sleep(0.2)
+        if external:
+            text = process.call("text", timeout, selector="body")
+            signals = {"text": text}
+            result["excerpt"] = excerpt(text)
+        else:
+            signals = wait_for_signals(server, run, timeout)
         process.call("close", timeout)
         reasons = judge(test_name, signals)
-        result.update(verdict="detected" if reasons else "human", reasons=reasons, signals=signals)
+        result.update(verdict="detected" if reasons else "human", reasons=reasons)
+        if not external:
+            result["signals"] = signals
     except ConnectorError as exc:
         result.update(verdict="unsupported" if str(exc) == "unsupported" else "error", error=str(exc))
     except Exception as exc:

@@ -2,10 +2,13 @@ import argparse
 import itertools
 import json
 import sys
+import time
 from contextlib import suppress
 from datetime import UTC, datetime
 
 from . import runner, server
+
+EXTERNAL_PAUSE = 10  # seconds between visits to external websites
 
 
 def select(available: dict, wanted: list[str] | None, kind: str) -> list[str]:
@@ -58,6 +61,7 @@ def main() -> None:
         help="default: headed (on Xvfb), or headless for connectors that only support it",
     )
     run.add_argument("--runs", type=positive, default=1, help="runs per test (default: 1)")
+    run.add_argument("--external", action="store_true", help="also visit the external websites")
     serve = commands.add_parser("serve", help="manual mode: open the tests in your own browser")
     serve.add_argument("--port", type=positive, default=8000)
     args = parser.parse_args()
@@ -79,6 +83,8 @@ def main() -> None:
         return
 
     selected_tests = select(tests, args.test, "test")
+    if not (args.external or args.test):
+        selected_tests = [t for t in selected_tests if "url" not in tests[t]]
     known = dict.fromkeys(b for manifest in connectors.values() for b in manifest["browsers"])
     browsers = select(known, args.browser, "browser")
     results = []
@@ -90,6 +96,8 @@ def main() -> None:
                 for attempt in range(1, args.runs + 1):
                     result = runner.run_test(server, connector, test, tests[test], browser, mode)
                     results.append(result | {"attempt": attempt})
+                    if result["external"]:
+                        time.sleep(EXTERNAL_PAUSE)
                     detail = result.get("error") or "; ".join(result.get("reasons", []))
                     print(
                         f"{connector:<12} {browser:<9} {mode:<9} {test:<22} {result['verdict']}"
@@ -103,4 +111,4 @@ def main() -> None:
     output.write_text(json.dumps(results, indent=2))
     print(f"\nresults: {output.relative_to(runner.ROOT)}")
     # `detected` is a valid result; only an execution failure breaks CI.
-    sys.exit(1 if any(r["verdict"] == "error" for r in results) else 0)
+    sys.exit(1 if any(r["verdict"] == "error" and not r["external"] for r in results) else 0)

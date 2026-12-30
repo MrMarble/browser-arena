@@ -1,0 +1,8 @@
+category: external
+url: https://community.cloudflare.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+served: ["Categories"]
+blocked: ["Performing security verification"]

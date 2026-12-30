@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>window-screen</title>
+<p id="status">running</p>
+<script>
+  // A window that was just opened reports no outer size until it is placed: give it time.
+  const settled = async () => {
+    for (let waited = 0; waited < 3000 && !(outerWidth && outerHeight); waited += 100) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+  };
+
+  const collect = async () => (await settled(), {
+    inner: [innerWidth, innerHeight],
+    outer: [outerWidth, outerHeight],
+    screen: [screen.width, screen.height],
+    colorDepth: screen.colorDepth,
+    pixelRatio: devicePixelRatio,
+  });
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(await collect()) });
+    document.getElementById("status").textContent = await response.text();
+  }
+  main();
+</script>

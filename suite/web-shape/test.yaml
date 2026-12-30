@@ -1,0 +1,8 @@
+category: external
+url: https://www.nordstrom.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+served: ["Skip navigation"]
+blocked: ["noticed some unusual activity"]

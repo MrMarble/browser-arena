@@ -1,0 +1,4 @@
+category: fingerprint
+steps:
+  - goto: $page
+timeout: 15

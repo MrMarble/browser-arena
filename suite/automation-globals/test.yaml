@@ -1,0 +1,4 @@
+category: protocol
+steps:
+  - goto: $page
+timeout: 15

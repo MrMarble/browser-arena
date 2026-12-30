@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>native-functions</title>
+<p id="status">running</p>
+<script>
+  const GETTERS = ["webdriver", "userAgent", "platform", "languages", "hardwareConcurrency", "deviceMemory", "plugins"];
+  const METHODS = {
+    toString: () => Function.prototype.toString,
+    query: () => Permissions.prototype.query,
+    toDataURL: () => HTMLCanvasElement.prototype.toDataURL,
+    getImageData: () => CanvasRenderingContext2D.prototype.getImageData,
+    getParameter: () => WebGLRenderingContext.prototype.getParameter,
+  };
+
+  const collect = async () => {
+    // The iframe's `toString` is used, in case the one of this window was patched too.
+    const frame = document.body.appendChild(document.createElement("iframe"));
+    const source = (fn) => frame.contentWindow.Function.prototype.toString.call(fn);
+    const native = (fn, name) => source(fn).includes("[native code]") && source(fn).includes(name);
+    const rewritten = [];
+    for (const name of GETTERS) {
+      const getter = Object.getOwnPropertyDescriptor(Navigator.prototype, name)?.get;
+      if (getter && !native(getter, name)) rewritten.push(`navigator.${name}`);
+    }
+    for (const [name, find] of Object.entries(METHODS)) {
+      try {
+        if (!native(find(), name)) rewritten.push(name);
+      } catch {}  // the API does not exist here
+    }
+    // In a real browser these all live on the prototype.
+    return { rewritten, ownProperties: Object.getOwnPropertyNames(navigator) };
+  };
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(await collect()) });
+    document.getElementById("status").textContent = await response.text();
+  }
+  main();
+</script>

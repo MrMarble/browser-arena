@@ -1,0 +1,6 @@
+category: external
+url: https://browser-use.com/tools/bot-detection-test
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45

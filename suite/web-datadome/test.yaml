@@ -1,0 +1,10 @@
+category: external
+url: https://datadome.co/customers-stories/
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+served: ["DataDome"]
+blocked: []
+# The block page has no readable text.
+blocked_if_empty: true

@@ -1,0 +1,9 @@
+category: external
+url: https://www.scrapingcourse.com/cloudflare-challenge
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+# `served` is the site's success message; no browser has been seen passing yet.
+served: ["You bypassed the Cloudflare challenge"]
+blocked: ["Performing security verification"]

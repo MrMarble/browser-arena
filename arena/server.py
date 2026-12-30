@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 SUITE = Path(__file__).resolve().parents[1] / "suite"
 NAME = re.compile(r"^[a-z0-9-]+$")
+SCRIPT = re.compile(r"^[a-z0-9-]+/[a-z0-9.-]+\.js$")
 MAX_BODY = 1 << 20
 
 signals: dict[str, dict] = {}
@@ -33,6 +34,8 @@ class Handler(BaseHTTPRequestHandler):
                 run = url.query.removeprefix("run=")
                 page_headers[run] = (name, {key.lower(): value for key, value in self.headers.items()})
                 return self._send(200, page.read_bytes(), "text/html; charset=utf-8")
+        if kind == "t" and SCRIPT.match(name) and (SUITE / name).is_file():
+            return self._send(200, (SUITE / name).read_bytes(), "text/javascript; charset=utf-8")
         if kind == "result" and name in signals:
             return self._send(200, json.dumps(signals[name]).encode(), "application/json")
         self._send(404, b"not found", "text/plain")

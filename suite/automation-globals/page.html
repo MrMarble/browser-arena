@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>automation-globals</title>
+<p id="status">running</p>
+<script>
+  const TRACES = /^(__playwright|__pw|__puppeteer|\$?cdc_|\$?wdc_|__webdriver|__selenium|__driver|__nightmare|_phantom|callPhantom|domAutomation)/i;
+  const collect = async () => ({
+    globals: [...Object.getOwnPropertyNames(window), ...Object.getOwnPropertyNames(document)].filter((n) => TRACES.test(n)),
+    attributes: document.documentElement.getAttributeNames().filter((n) => /webdriver|selenium|driver/i.test(n)),
+  });
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(await collect()) });
+    document.getElementById("status").textContent = await response.text();
+  }
+  main();
+</script>

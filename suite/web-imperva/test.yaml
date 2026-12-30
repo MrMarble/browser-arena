@@ -1,0 +1,10 @@
+category: external
+url: https://www.iaai.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+served: ["IAA"]
+blocked: []
+# The block page has no readable text.
+blocked_if_empty: true

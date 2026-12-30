@@ -1,0 +1,8 @@
+category: external
+url: https://www.mrporter.com/
+steps:
+  - goto: $page
+  - wait: {seconds: 12}
+timeout: 45
+served: ["Skip to Main Content"]
+blocked: ["Access Denied"]
