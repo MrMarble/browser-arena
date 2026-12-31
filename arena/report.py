@@ -76,7 +76,8 @@ def rank(rows: list[dict]) -> list[dict]:
             # Geometric mean of the ratios to the best entry: 1.0 is the best at everything.
             row["cost"] = math.prod(row[name] / best[name] for name in TIEBREAKERS) ** (1 / len(TIEBREAKERS))
     # Websites only count when every entry visited the same number of them.
-    web = len({row["web"][1] for row in rows}) == 1
+    # Only the entries that pass every local test visit them.
+    web = len({row["web"][1] for row in rows if row["local"][1] and row["local"][0] == row["local"][1]}) == 1
 
     def key(row):
         def share(score):

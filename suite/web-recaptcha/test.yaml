@@ -1,0 +1,8 @@
+category: external
+url: https://undetectedlabs.com/tools/captcha
+steps:
+  - goto: $page
+  - wait: {seconds: 25}
+timeout: 55
+# The tool allows 5 checks per hour per visitor: at least this many seconds between visits.
+interval: 730

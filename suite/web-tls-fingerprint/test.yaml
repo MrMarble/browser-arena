@@ -1,0 +1,7 @@
+# The JSON behind https://undetectedlabs.com/tools/echo: what a server sees of the connection.
+category: external
+url: https://echo.undetectedlabs.com/api/all
+steps:
+  - goto: $page
+  - wait: {seconds: 3}
+timeout: 30

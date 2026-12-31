@@ -121,7 +121,7 @@ timeout: 15  # seconds
 ### Local and external
 
 - **Local:** deterministic. They can fail CI.
-- **External:** unstable and informative only. Here the verdict is read with `text`, at the risk that the reading itself has an influence; this is flagged in the results. Commercial sites are included by decision of the project owner; their terms of use have not been reviewed. Visits are one per run, rate limited, and no captcha is solved. An unrecognised page is an `error`.
+- **External:** unstable and informative only. Here the verdict is read with `text`, at the risk that the reading itself has an influence; this is flagged in the results. Commercial sites are included by decision of the project owner; their terms of use have not been reviewed. Only the entries that pass every local test visit them. Visits are one per run, rate limited, and no captcha is solved. An unrecognised page is an `error`.
 
 ## 5. Controls
 

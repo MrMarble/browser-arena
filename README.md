@@ -11,7 +11,7 @@ uv run arena list                   # list connectors and tests
 uv run arena serve                  # open the tests in your own browser
 uv run arena run                    # headed (on Xvfb) where supported, once per test
 uv run arena run --mode all         # headed and headless
-uv run arena run --external         # also visit the external websites
+uv run arena run --external         # local tests, then websites for the entries that passed them all
 uv run arena report                 # ranking from the latest results
 uv run arena site                   # static website with the ranking, in docs/
 uv run arena run --mode headless --runs 5
@@ -62,9 +62,14 @@ at it locally, open `docs/index.html`.
 Cloudflare (a challenge page and a community forum), DataDome (and Hermès), Akamai, PerimeterX,
 Kasada (Wizz Air and Ticketmaster), Imperva, Shape, Amazon, Google and Reddit. The others read the verdict
 of a public detection page: browser-use, CleanTalk, Scrapfly, BrowserScan, APIVoid, Pixelscan, Sannysoft,
-CreepJS, DeviceAndBrowserInfo and Fingerprint-Scan. Only what a page calls a bot counts, not what it calls
-suspicious, and checks that depend on the machine (GPU, IP address) are left out. They run only with `--external` or `-t`, make one visit
-per run with a pause in between, and solve no captchas. The results depend on your IP address, and the
+CreepJS, DeviceAndBrowserInfo and Fingerprint-Scan. Two use the free tools of undetectedlabs.com: the
+reCAPTCHA v3 score (below 0.5 counts as a bot; the tool allows 5 checks per hour, so the runner spaces
+those visits about 12 minutes apart) and the TLS, HTTP/2 and header fingerprint, which the local
+tests cannot see because their server speaks plain HTTP. Only what a page calls a bot counts, not what it calls
+suspicious, and checks that depend on the machine (GPU, IP address) are left out. With `--external`, all
+local tests run first and only the entries that pass every one of them visit the websites, in random
+order. `-t web-...` runs a single website test without that filter. Each run is one visit per website, with
+a pause in between, and solves no captchas. The results depend on your IP address, and the
 sites' terms may not allow automated visits.
 
 ## Connectors

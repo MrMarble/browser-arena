@@ -1,6 +1,6 @@
 import argparse
-import itertools
 import json
+import random
 import sys
 import time
 from contextlib import suppress
@@ -10,6 +10,7 @@ from pathlib import Path
 from . import report, runner, server
 
 EXTERNAL_PAUSE = 10  # seconds between visits to external websites
+LAST_VISIT: dict[str, float] = {}  # of the tests that set their own `interval`
 
 
 def select(available: dict, wanted: list[str] | None, kind: str) -> list[str]:
@@ -57,6 +58,44 @@ def print_report(files: list[Path]) -> None:
     print(report.markdown(report.collect(read_results(files))))
 
 
+def passed_local(results: list[dict]) -> set[tuple[str, str, str]]:
+    """The entries with no failed local test. They are the only ones that visit websites."""
+    passed: dict[tuple[str, str, str], bool] = {}
+    for result in results:
+        if result["category"] != runner.PERFORMANCE:  # it measures, it does not judge
+            key = (result["connector"], result["browser"], result["mode"])
+            passed[key] = passed.get(key, True) and result["verdict"] == "human"
+    return {key for key, ok in passed.items() if ok}
+
+
+def pace(name: str, test: dict) -> None:
+    """Wait until the `interval` of a test has passed since its previous visit, for sites with a rate limit."""
+    if "interval" not in test:
+        return
+    if name in LAST_VISIT and (wait := LAST_VISIT[name] + test["interval"] - time.monotonic()) > 0:
+        print(f"waiting {wait:.0f} s for the rate limit of {name}")
+        time.sleep(wait)
+    LAST_VISIT[name] = time.monotonic()
+
+
+def run_entry(server, entry: tuple[str, str, str], names: list[str], tests: dict, runs: int) -> list[dict]:
+    connector, browser, mode = entry
+    results = []
+    for test in names:
+        for attempt in range(1, max(runs, tests[test].get("runs", 1)) + 1):
+            pace(test, tests[test])
+            result = runner.run_test(server, connector, test, tests[test], browser, mode)
+            results.append(result | {"attempt": attempt})
+            if result["external"]:
+                time.sleep(EXTERNAL_PAUSE)
+            detail = result.get("error") or "; ".join(result.get("reasons", []))
+            print(
+                f"{connector:<12} {browser:<9} {mode:<9} {test:<22} {result['verdict']}"
+                + (f"  ({detail})" if detail else "")
+            )
+    return results
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="arena")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -73,7 +112,11 @@ def main() -> None:
         help="default: headed (on Xvfb), or headless for connectors that only support it",
     )
     run.add_argument("--runs", type=positive, default=1, help="runs per test (default: 1)")
-    run.add_argument("--external", action="store_true", help="also visit the external websites")
+    run.add_argument(
+        "--external",
+        action="store_true",
+        help="then visit the external websites with the entries that passed every local test",
+    )
     ranking = commands.add_parser("report", help="ranking from the results of previous runs")
     ranking.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
     website = commands.add_parser("site", help="static website with the ranking")
@@ -106,26 +149,32 @@ def main() -> None:
         return
 
     selected_tests = select(tests, args.test, "test")
-    if not (args.external or args.test):
+    local = [t for t in tests if "url" not in tests[t]]
+    websites = [t for t in selected_tests if "url" in tests[t]]
+    if args.external:
+        # Every local test runs, whatever was selected: passing them all is what allows visiting websites.
+        selected_tests = local
+    elif not args.test:
         selected_tests = [t for t in selected_tests if "url" not in tests[t]]
     known = dict.fromkeys(b for manifest in connectors.values() for b in manifest["browsers"])
     browsers = select(known, args.browser, "browser")
+    entries = [
+        (connector, browser, mode)
+        for connector in selected
+        for browser in connectors[connector]["browsers"]
+        if browser in browsers
+        for mode in select_modes(connectors[connector]["modes"], args.mode)
+    ]
     results = []
     with runner.test_server() as server:
-        for connector in selected:
-            modes = select_modes(connectors[connector]["modes"], args.mode)
-            supported = [b for b in connectors[connector]["browsers"] if b in browsers]
-            for test, browser, mode in itertools.product(selected_tests, supported, modes):
-                for attempt in range(1, max(args.runs, tests[test].get("runs", 1)) + 1):
-                    result = runner.run_test(server, connector, test, tests[test], browser, mode)
-                    results.append(result | {"attempt": attempt})
-                    if result["external"]:
-                        time.sleep(EXTERNAL_PAUSE)
-                    detail = result.get("error") or "; ".join(result.get("reasons", []))
-                    print(
-                        f"{connector:<12} {browser:<9} {mode:<9} {test:<22} {result['verdict']}"
-                        + (f"  ({detail})" if detail else "")
-                    )
+        for entry in entries:
+            results += run_entry(server, entry, selected_tests, tests, args.runs)
+        if args.external:
+            eligible = [e for e in entries if e in passed_local(results)]
+            random.shuffle(eligible)  # no entry always gets the websites first
+            print(f"\n{len(eligible)} of {len(entries)} entries passed every local test and visit the websites\n")
+            for entry in eligible:
+                results += run_entry(server, entry, websites, tests, args.runs)
 
     if not results:
         sys.exit("nothing to run")
