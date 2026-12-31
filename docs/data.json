@@ -361,6 +361,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.443452791297049
   },
   {
@@ -724,6 +725,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.7339333164492836
   },
   {
@@ -1088,6 +1090,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.562074660404614
   },
   {
@@ -1452,6 +1455,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 3.639625768686623
   },
   {
@@ -1816,6 +1820,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 4.187925060291897
   },
   {
@@ -2182,6 +2187,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 1.961638157918153
   },
   {
@@ -2548,6 +2554,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 1.9760967166406262
   },
   {
@@ -2914,6 +2921,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.247866791412369
   },
   {
@@ -3280,6 +3288,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.3105360781097395
   },
   {
@@ -3646,6 +3655,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.485880486412145
   },
   {
@@ -4012,6 +4022,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.9681379584909506
   },
   {
@@ -4378,6 +4389,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 4.445137542137573
   },
   {
@@ -4746,6 +4758,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.0292353125425677
   },
   {
@@ -5116,6 +5129,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.9502799743847365
   },
   {
@@ -5488,6 +5502,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.1310922713991447
   },
   {
@@ -5860,6 +5875,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 3.2313265941292233
   },
   {
@@ -6236,6 +6252,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.2790179011956213
   },
   {
@@ -6610,132 +6627,8 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 100.0,
    "cost": 2.377719093336982
-  },
-  {
-   "connector": "fortress",
-   "browser": "default",
-   "mode": "headless",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "153.0.8010.36",
-   "browser_version": "153.0.8010.68",
-   "launch_seconds": 1.82,
-   "memory_mb": 397.1,
-   "cpu_seconds": 9.36,
-   "render_ms": 525.8000000007451,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-30",
-     "machine": "local"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-30",
-    "machine": "local"
-   },
-   "cost": 4.299794381699707
   },
   {
    "connector": "moli",
@@ -6863,6 +6756,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 91.7,
    "cost": 2.0338439961481636
   },
   {
@@ -6992,806 +6886,8 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 75.0,
    "cost": 2.787564760976304
-  },
-  {
-   "connector": "selenium",
-   "browser": "firefox",
-   "mode": "headed",
-   "local": [
-    9,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "4.55.0",
-   "browser_version": "153.9.0",
-   "launch_seconds": 1.62,
-   "memory_mb": 641.6,
-   "cpu_seconds": 6.46,
-   "render_ms": 330,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 3.817559837989713
-  },
-  {
-   "connector": "selenium",
-   "browser": "chrome",
-   "mode": "headed",
-   "local": [
-    8,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "4.55.0",
-   "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.3,
-   "memory_mb": 327.7,
-   "cpu_seconds": 2.03,
-   "render_ms": 186.80000000004657,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Array",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Object",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Promise",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Proxy",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_ShadowRoot",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Symbol",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_JSON",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Window"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome",
-      "detectDistinctiveProperties: selenium"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 1.7161899948676869
-  },
-  {
-   "connector": "playwright",
-   "browser": "chrome",
-   "mode": "headed",
-   "local": [
-    8,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "1.66.1",
-   "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.54,
-   "memory_mb": 402.5,
-   "cpu_seconds": 2.39,
-   "render_ms": 185.0000000000582,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "window larger than the screen"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 1.9344644516463523
-  },
-  {
-   "connector": "playwright",
-   "browser": "default",
-   "mode": "headed",
-   "local": [
-    8,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "1.66.1",
-   "browser_version": "161.0.8219.4",
-   "launch_seconds": 0.51,
-   "memory_mb": 433.0,
-   "cpu_seconds": 2.32,
-   "render_ms": 177.70000000001164,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "window larger than the screen"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 1.936436908592556
-  },
-  {
-   "connector": "selenium",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    8,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "4.55.0",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.35,
-   "memory_mb": 350.3,
-   "cpu_seconds": 2.82,
-   "render_ms": 231.89999999990687,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Array",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Object",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Promise",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Proxy",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Symbol",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_JSON",
-      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Window"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome",
-      "detectDistinctiveProperties: selenium"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 2.104322248000354
-  },
-  {
-   "connector": "playwright",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    8,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "1.66.1",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.53,
-   "memory_mb": 410.5,
-   "cpu_seconds": 3.18,
-   "render_ms": 240.90000000002328,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "window larger than the screen"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 2.33870050368929
   },
   {
    "connector": "obscura",
@@ -7950,6 +7046,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 75.0,
    "cost": 3.40850401032633
   },
   {
@@ -8109,7 +7206,138 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 75.0,
    "cost": 3.4376271897617228
+  },
+  {
+   "connector": "selenium",
+   "browser": "firefox",
+   "mode": "headed",
+   "local": [
+    9,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "4.55.0",
+   "browser_version": "153.9.0",
+   "launch_seconds": 1.62,
+   "memory_mb": 641.6,
+   "cpu_seconds": 6.46,
+   "render_ms": 330,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 75.0,
+   "cost": 3.817559837989713
   },
   {
    "connector": "lightpanda",
@@ -8240,7 +7468,404 @@
    "performance": {
     "date": "2026-12-31",
     "machine": "github-actions"
-   }
+   },
+   "score": 75.0
+  },
+  {
+   "connector": "playwright",
+   "browser": "chrome",
+   "mode": "headed",
+   "local": [
+    8,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "1.66.1",
+   "browser_version": "159.0.8154.112",
+   "launch_seconds": 0.54,
+   "memory_mb": 402.5,
+   "cpu_seconds": 2.39,
+   "render_ms": 185.0000000000582,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "window larger than the screen"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 70.8,
+   "cost": 1.9344644516463523
+  },
+  {
+   "connector": "playwright",
+   "browser": "default",
+   "mode": "headed",
+   "local": [
+    8,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "1.66.1",
+   "browser_version": "161.0.8219.4",
+   "launch_seconds": 0.51,
+   "memory_mb": 433.0,
+   "cpu_seconds": 2.32,
+   "render_ms": 177.70000000001164,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "window larger than the screen"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 70.8,
+   "cost": 1.936436908592556
+  },
+  {
+   "connector": "playwright",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    8,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "1.66.1",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.53,
+   "memory_mb": 410.5,
+   "cpu_seconds": 3.18,
+   "render_ms": 240.90000000002328,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "window larger than the screen"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 70.8,
+   "cost": 2.33870050368929
   },
   {
    "connector": "steel",
@@ -8373,6 +7998,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 66.7,
    "cost": 3.978781860129745
   },
   {
@@ -8507,7 +8133,287 @@
     "date": "2026-12-30",
     "machine": "local"
    },
+   "score": 66.7,
    "cost": 6.887887949700039
+  },
+  {
+   "connector": "selenium",
+   "browser": "chrome",
+   "mode": "headed",
+   "local": [
+    8,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "4.55.0",
+   "browser_version": "159.0.8154.112",
+   "launch_seconds": 0.3,
+   "memory_mb": 327.7,
+   "cpu_seconds": 2.03,
+   "render_ms": 186.80000000004657,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Array",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Object",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Promise",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Proxy",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_ShadowRoot",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Symbol",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_JSON",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Window"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome",
+      "detectDistinctiveProperties: selenium"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 62.5,
+   "cost": 1.7161899948676869
+  },
+  {
+   "connector": "selenium",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    8,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "4.55.0",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.35,
+   "memory_mb": 350.3,
+   "cpu_seconds": 2.82,
+   "render_ms": 231.89999999990687,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Array",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Object",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Promise",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Proxy",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Symbol",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_JSON",
+      "automation trace: cdc_adoQpoasnfa76pfcZLmcfl_Window"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome",
+      "detectDistinctiveProperties: selenium"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 62.5,
+   "cost": 2.104322248000354
   },
   {
    "connector": "playwright-stealth",
@@ -8650,6 +8556,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 45.8,
    "cost": 1.8689113787961
   },
   {
@@ -8793,6 +8700,7 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 45.8,
    "cost": 1.8690866766744498
   },
   {
@@ -8936,147 +8844,8 @@
     "date": "2026-12-31",
     "machine": "github-actions"
    },
+   "score": 45.8,
    "cost": 2.2618071463774267
-  },
-  {
-   "connector": "playwright-stealth",
-   "browser": "firefox",
-   "mode": "headed",
-   "local": [
-    5,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "1.2.0",
-   "browser_version": "162.0.1",
-   "launch_seconds": 1.25,
-   "memory_mb": 437.6,
-   "cpu_seconds": 4.27,
-   "render_ms": 272,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "detectWebDriver: headless_chrome",
-      "detectProductSub: unknown"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "languages differs in the worker",
-      "platform differs in the worker"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "claims Chrome without userAgentData"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "Accept-Language differs from navigator.language",
-      "Sec-CH-UA-Platform missing or contradicts the user agent"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.plugins is not native code"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "detected",
-     "reasons": [
-      "navigator.webdriver is true"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "cost": 2.7445655822005226
   },
   {
    "connector": "blood",
@@ -9227,7 +8996,149 @@
    "memory_mb": 165.9,
    "cpu_seconds": 16.45,
    "render_ms": 3178.8999999999996,
+   "score": 45.8,
    "cost": 7.066623721434133
+  },
+  {
+   "connector": "playwright-stealth",
+   "browser": "firefox",
+   "mode": "headed",
+   "local": [
+    5,
+    11
+   ],
+   "web": [
+    0,
+    0
+   ],
+   "library_version": "1.2.0",
+   "browser_version": "162.0.1",
+   "launch_seconds": 1.25,
+   "memory_mb": 437.6,
+   "cpu_seconds": 4.27,
+   "render_ms": 272,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "detectWebDriver: headless_chrome",
+      "detectProductSub: unknown"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "languages differs in the worker",
+      "platform differs in the worker"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "claims Chrome without userAgentData"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "Accept-Language differs from navigator.language",
+      "Sec-CH-UA-Platform missing or contradicts the user agent"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.plugins is not native code"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "detected",
+     "reasons": [
+      "navigator.webdriver is true"
+     ],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "github-actions"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "github-actions"
+   },
+   "score": 41.7,
+   "cost": 2.7445655822005226
   }
  ]
 }
