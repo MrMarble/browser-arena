@@ -63,13 +63,13 @@ jobs:
         env:
           EXTERNAL: ${{ inputs.external && '--external' || '' }}
         run: uv run --no-dev arena run -c "$CONNECTOR" ${EXTERNAL:+"$EXTERNAL"}
-      # Artifacts of a public repository are public: no signals and no page text.
+      # Artifacts of a public repository are public: no page text, and no signals but the render times.
       - name: Collect the results
         if: always()
         run: |
           mkdir -p out
           if ls results/*.json >/dev/null 2>&1; then
-            jq -s 'add | map(del(.signals, .excerpt))' results/*.json > "out/$CONNECTOR.json"
+            jq -s 'add | map(del(.excerpt) | if .category == "performance" then .signals |= {script_ms, layout_ms, canvas_ms} else del(.signals) end)' results/*.json > "out/$CONNECTOR.json"
           fi
       - uses: actions/upload-artifact@v7
         if: always()
