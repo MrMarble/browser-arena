@@ -73,7 +73,7 @@ def pace(name: str, test: dict) -> None:
     if "interval" not in test:
         return
     if name in LAST_VISIT and (wait := LAST_VISIT[name] + test["interval"] - time.monotonic()) > 0:
-        print(f"waiting {wait:.0f} s for the rate limit of {name}")
+        print(f"waiting {wait:.0f} s for the rate limit of {name}", flush=True)
         time.sleep(wait)
     LAST_VISIT[name] = time.monotonic()
 
@@ -91,7 +91,8 @@ def run_entry(server, entry: tuple[str, str, str], names: list[str], tests: dict
             detail = result.get("error") or "; ".join(result.get("reasons", []))
             print(
                 f"{connector:<12} {browser:<9} {mode:<9} {test:<22} {result['verdict']}"
-                + (f"  ({detail})" if detail else "")
+                + (f"  ({detail})" if detail else ""),
+                flush=True,  # show each result at once, also when piped (CI, `tee`)
             )
     return results
 
@@ -172,7 +173,10 @@ def main() -> None:
         if args.external:
             eligible = [e for e in entries if e in passed_local(results)]
             random.shuffle(eligible)  # no entry always gets the websites first
-            print(f"\n{len(eligible)} of {len(entries)} entries passed every local test and visit the websites\n")
+            print(
+                f"\n{len(eligible)} of {len(entries)} entries passed every local test and visit the websites\n",
+                flush=True,
+            )
             for entry in eligible:
                 results += run_entry(server, entry, websites, tests, args.runs)
 
