@@ -16,6 +16,7 @@ from .runner import PERFORMANCE, load_connectors, load_tests, redact
 TIEBREAKERS = ("memory_mb", "cpu_seconds", "render_ms")
 VERDICTS = ("human", "unsupported", "detected", "error")  # from best to worst
 URL_QUERY = re.compile(r"\?\S+")
+REASON_LENGTH = 200
 
 
 def measurements(result: dict) -> dict:
@@ -36,7 +37,8 @@ def summary(test: str, attempts: list[dict]) -> dict:
         "category": worst["category"],
         "external": bool(worst.get("external")),
         "verdict": worst["verdict"],
-        "reasons": [URL_QUERY.sub("", reason) for reason in reasons],
+        # A reason is a label: the cap keeps page text out if a rule ever captures too much.
+        "reasons": [URL_QUERY.sub("", reason)[:REASON_LENGTH] for reason in reasons],
     }
 
 

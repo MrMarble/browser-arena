@@ -61,7 +61,10 @@ class Pydoll(Connector):
         return self._run(self._text(selector))
 
     async def _text(self, selector):
-        return await (await self._find(selector)).text()
+        # The visible text, as every connector returns it: `element.text` joins all text nodes, hidden ones too.
+        element = await self._find(selector)
+        response = await element.execute_script("return this.innerText", return_by_value=True)
+        return response["result"]["result"]["value"]
 
     def html(self):
         return self._run(self._html())
