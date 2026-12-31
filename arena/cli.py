@@ -102,10 +102,6 @@ def main() -> None:
     commands.add_parser("list", help="list connectors and tests")
     build = commands.add_parser("build", help="build the images")
     build.add_argument("-c", "--connector", action="append")
-    build.add_argument("--base", action="store_true", help="only the base and server images")
-    build.add_argument("--registry", help="use the images in this registry as build cache, e.g. ghcr.io/owner/repo")
-    build.add_argument("--push", action="store_true", help="push the built images to the registry")
-    build.add_argument("--rebuild", action="store_true", help="build from scratch, to get newer browsers")
     run = commands.add_parser("run", help="run the tests")
     run.add_argument("-c", "--connector", action="append")
     run.add_argument("-t", "--test", action="append")
@@ -149,9 +145,7 @@ def main() -> None:
 
     selected = select(connectors, args.connector, "connector")
     if args.command == "build":
-        if args.push and not args.registry:
-            sys.exit("--push needs --registry")
-        runner.build([] if args.base else selected, args.registry, args.push, args.rebuild)
+        runner.build(selected)
         return
 
     selected_tests = select(tests, args.test, "test")

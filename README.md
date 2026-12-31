@@ -22,20 +22,12 @@ Raw results are saved in `results/`.
 ## GitHub Actions
 
 The `arena` workflow runs on demand only (Actions tab, or `gh workflow run arena.yml`), with one job per
-connector. It keeps the images in ghcr.io and uses them as build cache, so only what changed is built.
-Browsers stay at the version of the cached layer until a run with `rebuild`.
+connector that builds its own images, so browsers are up to date. No image is pushed anywhere: several
+contain browsers whose licenses do not allow redistribution.
 
 ```sh
 gh workflow run arena.yml -f connectors="nodriver moli" -f external=false
 ```
-
-To reuse those images on your machine, after `docker login ghcr.io` with a token that can read packages:
-
-```sh
-uv run arena build -c nodriver --registry ghcr.io/mrmarble/browser-arena
-```
-
-Keep the packages private: several images contain browsers whose licenses do not allow redistribution.
 
 ## Tests
 
