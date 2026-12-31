@@ -80,17 +80,31 @@ def docker(*args: str) -> str:
     return done.stdout.strip()
 
 
-def build(connectors: list[str]) -> None:
-    docker_build(BASE_IMAGE, ROOT / "docker", "-f", ROOT / "docker/base.Dockerfile")
+def build(connectors: list[str], registry: str | None = None, push: bool = False, rebuild: bool = False) -> None:
+    """Build the base and server images and those of the connectors.
+
+    With a registry, its images are the build cache: unchanged layers are downloaded instead of built.
+    """
+    options = {"registry": registry, "push": push, "rebuild": rebuild}
+    docker_build(BASE_IMAGE, ROOT / "docker", "-f", ROOT / "docker/base.Dockerfile", **options)
     # Images take the `arena` package from a named context, as their last layer.
     arena = ("--build-context", f"arena={ROOT / 'arena'}")
-    docker_build(SERVER_IMAGE, ROOT / "docker", "-f", ROOT / "docker/server.Dockerfile", *arena)
+    docker_build(SERVER_IMAGE, ROOT / "docker", "-f", ROOT / "docker/server.Dockerfile", *arena, **options)
     for name in connectors:
-        docker_build(image_name(name), CONNECTORS / name, *arena)
+        docker_build(image_name(name), CONNECTORS / name, *arena, **options)
 
 
-def docker_build(image: str, context: Path, *args: str | Path) -> None:
-    subprocess.run(["docker", "build", "-t", image, *args, context], check=True)
+def docker_build(image: str, context: Path, *args: str | Path, registry: str | None, push: bool, rebuild: bool) -> None:
+    cache: list[str] = ["--no-cache", "--pull"] if rebuild else []
+    if registry:
+        remote = f"{registry}/{image}"
+        # The inline cache is what lets a later build reuse the layers of the pushed image.
+        cache += ["-t", remote, "--build-arg", "BUILDKIT_INLINE_CACHE=1"]
+        if not rebuild:
+            cache += ["--cache-from", remote]
+    subprocess.run(["docker", "build", "-t", image, *cache, *args, context], check=True)
+    if registry and push:
+        subprocess.run(["docker", "push", remote], check=True)
 
 
 class Server:
