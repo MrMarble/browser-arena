@@ -119,7 +119,7 @@ Lint, format and type check:
 ```sh
 uv run ruff check
 uv run ruff format
-uv run ty check
+uv run --group connectors ty check
 ```
 
 Changes in `suite/` apply immediately. If you change `arena/` or a connector, run `uv run arena build`.

@@ -17,13 +17,17 @@ packages = ["arena"]
 
 [dependency-groups]
 dev = [
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+# Only for the type check. Not installed by default: running the arena needs none of them on the host,
+# and some have no wheels for every platform. Versions must match each connector's requirements.txt.
+connectors = [
     "lightpanda==1.0.11",
     "moltskin",
     "nodriver==0.50.99",
     "patchright==1.66.1",
     "playwright==1.66.1",
-    "ruff>=0.17.8",
-    "ty>=1.5.0",
 ]
 
 [tool.ruff]
@@ -55,7 +59,6 @@ missing-module-member = "ignore"
 missing-attribute = "ignore"
 
 [tool.ty.src]
-# Library versions in the dev group must match each connector's requirements.txt.
 include = ["arena", "connectors", "suite"]
 
 [tool.uv.sources]

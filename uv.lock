@@ -59,12 +59,14 @@ dependencies = [
 ]
 
 [package.dev-dependencies]
-dev = [
+connectors = [
     { name = "lightpanda" },
     { name = "moltskin" },
     { name = "nodriver" },
     { name = "patchright" },
     { name = "playwright" },
+]
+dev = [
     { name = "ruff" },
     { name = "ty" },
 ]
@@ -73,12 +75,14 @@ dev = [
 requires-dist = [{ name = "pyyaml", specifier = ">=6" }]
 
 [package.metadata.requires-dev]
-dev = [
+connectors = [
     { name = "lightpanda", specifier = "==1.0.11" },
     { name = "moltskin", url = "https://github.com/yushui2022/Moltskin-Browser/archive/12c6a17884ab90de55889757483751b16888134f.tar.gz" },
     { name = "nodriver", specifier = "==0.50.99" },
     { name = "patchright", specifier = "==1.66.1" },
     { name = "playwright", specifier = "==1.66.1" },
+]
+dev = [
     { name = "ruff", specifier = ">=0.17.8" },
     { name = "ty", specifier = ">=1.5.0" },
 ]
