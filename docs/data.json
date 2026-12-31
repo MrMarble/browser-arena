@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30",
+ "generated": "2026-12-31",
  "entries": [
   {
    "connector": "zendriver",
@@ -10,15 +10,15 @@
     11
    ],
    "web": [
-    0,
-    0
+    15,
+    25
    ],
    "library_version": "0.20.1",
    "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.31,
-   "memory_mb": 382.7,
-   "cpu_seconds": 3.73,
-   "render_ms": 287.09999999962747,
+   "launch_seconds": 0.3,
+   "memory_mb": 370.5,
+   "cpu_seconds": 2.36,
+   "render_ms": 192.0,
    "tests": [
     {
      "test": "automation-globals",
@@ -91,6 +91,201 @@
      "reasons": []
     },
     {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Access Denied"
+     ]
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-apivoid",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no report on the page"
+     ]
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ]
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ]
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no score on the page"
+     ]
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: blocked by network security"
+     ]
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ]
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: <abuse-component"
+     ]
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
      "test": "window-screen",
      "category": "fingerprint",
      "external": false,
@@ -98,7 +293,7 @@
      "reasons": []
     }
    ],
-   "cost": 1.8984334198576318
+   "cost": 1.6458107232516004
   },
   {
    "connector": "pydoll",
@@ -109,15 +304,15 @@
     11
    ],
    "web": [
-    0,
-    0
+    16,
+    25
    ],
    "library_version": "3.0.1",
    "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.28,
-   "memory_mb": 382.5,
-   "cpu_seconds": 3.93,
-   "render_ms": 279.19999999925494,
+   "launch_seconds": 0.35,
+   "memory_mb": 374.6,
+   "cpu_seconds": 2.75,
+   "render_ms": 173.90000000002328,
    "tests": [
     {
      "test": "automation-globals",
@@ -190,6 +385,235 @@
      "reasons": []
     },
     {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Access Denied"
+     ]
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-apivoid",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no report on the page"
+     ]
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "browser-use: WebGL renderer.Run againA page sees only what its JavaScript can read.What this test cannot see.navigator.webdriverPassNot set",
+      "browser-use: as in a browser a person is using.falseHeadless tokensPassNo HeadlessChrome token in the user agent or client hint brands.noneUser agent consistencyPassThe user agent",
+      "browser-use: navigator.platform and client hints describe the same browser and system.Chrome on Linux; platform Linux x86_64; userAgentData LinuxRequest headers vs JavaScriptPassThe headers this browser sent match what its JavaScript reports.Sec-CH-UA \"Google Chrome\";v=\"159\"",
+      "browser-use: \"Not/A)Brand\";v=\"8\"",
+      "browser-use: \"Chromium\";v=\"159\"; Sec-CH-UA-Platform \"Linux\"Plugins and MIME typesPassThe plugin list looks like a normal desktop browser.5 plugins",
+      "browser-use: 2 MIME types",
+      "browser-use: pdfViewerEnabled trueLanguagesPassJavaScript and the Accept-Language header agree.navigator.languages en-US",
+      "browser-use: en; Accept-Language en-US",
+      "browser-use: en;q=0.9window.chromePassPresent",
+      "browser-use: as expected for a Chromium user agent.presentNotification permissionPassBoth APIs agree.Where this check comes from.Notification.permission default",
+      "browser-use: permissions.query promptWebGL rendererSuspiciousWebGL is off or failed to start. Anti-bot scripts read that as a server or a locked-down browser.unavailableOuter window sizePassThe page sits inside a window with real dimensions.outer 1050\u00d71004",
+      "browser-use: inner 1050\u00d7861ScreenPassScreen and usable area are consistent.screen 1280\u00d71024",
+      "browser-use: available 1280\u00d71024",
+      "browser-use: 24-bit",
+      "browser-use: pixel ratio 1Native functionsPassThe navigator getters checked here are the browser's own native code.getters are nativeDevTools protocol (Runtime.enable)InfoIn 2024",
+      "browser-use: detection scripts caught DevTools Protocol clients that enabled Runtime through the console. In our tests Chrome 158 no longer read the probe",
+      "browser-use: with Playwright or a raw CDP client attached",
+      "browser-use: so this proves little either way.Background on the Runtime.enable leak.probe untouchedTime zoneInfoShown for reference and not judged. This page cannot see your IP address",
+      "browser-use: so it cannot compare the two.UTCCPU cores and memoryInfoShown for reference and not judged.4 logical cores",
+      "browser-use: about 16 GB memoryResults as JSONCopyDownloadWhat this test can and cannot seeEvery check runs in this tab with JavaScript",
+      "browser-use: and the results stay here. The test makes one request",
+      "browser-use: to this site",
+      "browser-use: to read back the headers your browser just sent",
+      "browser-use: and that read-back is not logged. The site's usual analytics records that the test ran",
+      "browser-use: not what it found. Real anti-bot services also use signals a web page cannot read: theTLSandHTTP/2fingerprint of your connection",
+      "browser-use: thereputation of your IP address",
+      "browser-use: andhow you behave across many requests. Passing here does not mean you pass there.If your automation fails these checksBrowser Use cloud browsersrun a maintained Chromium fork with stealth enabled by default and residential proxies. See how stealth browsers compare in thebrowser benchmark.How it worksOpen the pageThe checks start on their own in the browser you opened this page with",
+      "browser-use: whether that is your everyday browser or one driven by Playwright",
+      "browser-use: Puppeteer or Selenium.Read each checkEvery check says pass or suspicious",
+      "browser-use: shows the raw value it read",
+      "browser-use: and gives a one-line reason. Info rows are shown for reference and do not count toward the verdict.Fix and run againChange a launch flag",
+      "browser-use: a user agent override or a stealth setting",
+      "browser-use: then press Run again to see which signals moved.Are my results sent or stored The checks run in JavaScript in this tab. One request goes to this site to read back the User-Agent",
+      "browser-use: Accept-Language and Sec-CH-UA headers your browser sent",
+      "browser-use: so they can be compared with JavaScript. They are not logged or saved. The site's usual analytics records that the test ran",
+      "browser-use: not what it found.Why does my normal browser show a flag flags have innocent causes: a disabled GPU removes WebGL",
+      "browser-use: and privacy extensions can rewrite navigator properties. Each row shows the raw value it read so you can judge.Random User Agent GeneratorWhat is my user agent Redirect and HTTP Headers CheckerWebRTC Leak TestUser Agent ParserProductStealth browsersWeb agentsBrowser HarnessPricingDevelopersDocsGitHubBenchmarksFree toolsBlogExploreIntegrationsSolutionsFeaturesAlternativesBuying guidesCompanyCareersCase studiesTrust centerStatus\u00a9 2026 Browser Use.Stealth browser infrastructure for AI agents.TermsPrivacyDPACookie Settingsllms.txtanswersView as MarkdownCurrent view:website.LightDarkWe use cookiesto improve your experience.PrivacypolicyRejectAccept"
+     ]
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no score on the page"
+     ]
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: blocked by network security"
+     ]
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ]
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: <abuse-component"
+     ]
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
      "test": "window-screen",
      "category": "fingerprint",
      "external": false,
@@ -197,7 +621,626 @@
      "reasons": []
     }
    ],
-   "cost": 1.9135582030446912
+   "cost": 1.6818196508704297
+  },
+  {
+   "connector": "pydoll",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    11,
+    11
+   ],
+   "web": [
+    16,
+    25
+   ],
+   "library_version": "3.0.1",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.33,
+   "memory_mb": 369.3,
+   "cpu_seconds": 3.07,
+   "render_ms": 219.0,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-apivoid",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no report on the page"
+     ]
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "browser-use: WebGL renderer.Run againA page sees only what its JavaScript can read.What this test cannot see.navigator.webdriverPassNot set",
+      "browser-use: as in a browser a person is using.falseHeadless tokensPassNo HeadlessChrome token in the user agent or client hint brands.noneUser agent consistencyPassThe user agent",
+      "browser-use: navigator.platform and client hints describe the same browser and system.Chrome on Linux; platform Linux x86_64; userAgentData LinuxRequest headers vs JavaScriptPassThe headers this browser sent match what its JavaScript reports.Sec-CH-UA \"Not:A-Brand\";v=\"8\"",
+      "browser-use: \"Chromium\";v=\"156\"; Sec-CH-UA-Platform \"Linux\"Plugins and MIME typesPassThe plugin list looks like a normal desktop browser.5 plugins",
+      "browser-use: 2 MIME types",
+      "browser-use: pdfViewerEnabled trueLanguagesPassJavaScript and the Accept-Language header agree.navigator.languages en-US",
+      "browser-use: en; Accept-Language en-US",
+      "browser-use: en;q=0.9window.chromePassPresent",
+      "browser-use: as expected for a Chromium user agent.presentNotification permissionPassBoth APIs agree.Where this check comes from.Notification.permission default",
+      "browser-use: permissions.query promptWebGL rendererSuspiciousWebGL is off or failed to start. Anti-bot scripts read that as a server or a locked-down browser.unavailableOuter window sizePassThe page sits inside a window with real dimensions.outer 1050\u00d71004",
+      "browser-use: inner 1050\u00d7861ScreenPassScreen and usable area are consistent.screen 1280\u00d71024",
+      "browser-use: available 1280\u00d71024",
+      "browser-use: 24-bit",
+      "browser-use: pixel ratio 1Native functionsPassThe navigator getters checked here are the browser's own native code.getters are nativeDevTools protocol (Runtime.enable)InfoIn 2024",
+      "browser-use: detection scripts caught DevTools Protocol clients that enabled Runtime through the console. In our tests Chrome 158 no longer read the probe",
+      "browser-use: with Playwright or a raw CDP client attached",
+      "browser-use: so this proves little either way.Background on the Runtime.enable leak.probe untouchedTime zoneInfoShown for reference and not judged. This page cannot see your IP address",
+      "browser-use: so it cannot compare the two.UTCCPU cores and memoryInfoShown for reference and not judged.4 logical cores",
+      "browser-use: about 16 GB memoryResults as JSONCopyDownloadWhat this test can and cannot seeEvery check runs in this tab with JavaScript",
+      "browser-use: and the results stay here. The test makes one request",
+      "browser-use: to this site",
+      "browser-use: to read back the headers your browser just sent",
+      "browser-use: and that read-back is not logged. The site's usual analytics records that the test ran",
+      "browser-use: not what it found. Real anti-bot services also use signals a web page cannot read: theTLSandHTTP/2fingerprint of your connection",
+      "browser-use: thereputation of your IP address",
+      "browser-use: andhow you behave across many requests. Passing here does not mean you pass there.If your automation fails these checksBrowser Use cloud browsersrun a maintained Chromium fork with stealth enabled by default and residential proxies. See how stealth browsers compare in thebrowser benchmark.How it worksOpen the pageThe checks start on their own in the browser you opened this page with",
+      "browser-use: whether that is your everyday browser or one driven by Playwright",
+      "browser-use: Puppeteer or Selenium.Read each checkEvery check says pass or suspicious",
+      "browser-use: shows the raw value it read",
+      "browser-use: and gives a one-line reason. Info rows are shown for reference and do not count toward the verdict.Fix and run againChange a launch flag",
+      "browser-use: a user agent override or a stealth setting",
+      "browser-use: then press Run again to see which signals moved.Are my results sent or stored The checks run in JavaScript in this tab. One request goes to this site to read back the User-Agent",
+      "browser-use: Accept-Language and Sec-CH-UA headers your browser sent",
+      "browser-use: so they can be compared with JavaScript. They are not logged or saved. The site's usual analytics records that the test ran",
+      "browser-use: not what it found.Why does my normal browser show a flag flags have innocent causes: a disabled GPU removes WebGL",
+      "browser-use: and privacy extensions can rewrite navigator properties. Each row shows the raw value it read so you can judge.Random User Agent GeneratorWhat is my user agent Redirect and HTTP Headers CheckerWebRTC Leak TestUser Agent ParserProductStealth browsersWeb agentsBrowser HarnessPricingDevelopersDocsGitHubBenchmarksFree toolsBlogExploreIntegrationsSolutionsFeaturesAlternativesBuying guidesCompanyCareersCase studiesTrust centerStatus\u00a9 2026 Browser Use.Stealth browser infrastructure for AI agents.TermsPrivacyDPACookie Settingsllms.txtanswersView as MarkdownCurrent view:website.LightDarkWe use cookiesto improve your experience.PrivacypolicyRejectAccept"
+     ]
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ]
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no score on the page"
+     ]
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: blocked by network security"
+     ]
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ]
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: <abuse-component"
+     ]
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    }
+   ],
+   "cost": 1.875138449040202
+  },
+  {
+   "connector": "zendriver",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    11,
+    11
+   ],
+   "web": [
+    16,
+    25
+   ],
+   "library_version": "0.20.1",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.29,
+   "memory_mb": 365.3,
+   "cpu_seconds": 3.0,
+   "render_ms": 235.19999999998254,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Access Denied"
+     ]
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-apivoid",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no report on the page"
+     ]
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ]
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ]
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: blocked by network security"
+     ]
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ]
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: <abuse-component"
+     ]
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    }
+   ],
+   "cost": 1.89866708275848
   },
   {
    "connector": "nodriver",
@@ -208,15 +1251,15 @@
     11
    ],
    "web": [
-    0,
-    0
+    17,
+    25
    ],
    "library_version": "0.50.99",
    "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.35,
-   "memory_mb": 377.9,
-   "cpu_seconds": 4.07,
-   "render_ms": 282.90000000037253,
+   "launch_seconds": 0.44,
+   "memory_mb": 369.2,
+   "cpu_seconds": 3.69,
+   "render_ms": 265.80000000004657,
    "tests": [
     {
      "test": "automation-globals",
@@ -289,6 +1332,197 @@
      "reasons": []
     },
     {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Access Denied"
+     ]
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-apivoid",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no report on the page"
+     ]
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "reCAPTCHA v3 score 0.1"
+     ]
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: blocked by network security"
+     ]
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ]
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: <abuse-component"
+     ]
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
      "test": "window-screen",
      "category": "fingerprint",
      "external": false,
@@ -296,7 +1530,297 @@
      "reasons": []
     }
    ],
-   "cost": 1.9367041860360097
+   "cost": 2.1264756695095355
+  },
+  {
+   "connector": "nodriver",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    11,
+    11
+   ],
+   "web": [
+    17,
+    25
+   ],
+   "library_version": "0.50.99",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.49,
+   "memory_mb": 361.8,
+   "cpu_seconds": 4.36,
+   "render_ms": 343.4000000000233,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Access Denied"
+     ]
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-apivoid",
+     "category": "external",
+     "external": true,
+     "verdict": "error",
+     "reasons": [
+      "ValueError: no report on the page"
+     ]
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ]
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ]
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: blocked by network security"
+     ]
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ]
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: <abuse-component"
+     ]
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": []
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": []
+    }
+   ],
+   "cost": 2.4320053194003615
   },
   {
    "connector": "seleniumbase",
@@ -395,304 +1919,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.168713881725596
-  },
-  {
-   "connector": "zendriver",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "0.20.1",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.33,
-   "memory_mb": 368.5,
-   "cpu_seconds": 4.77,
-   "render_ms": 371.19999999925494,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    }
-   ],
-   "cost": 2.216748830307137
-  },
-  {
-   "connector": "nodriver",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "0.50.99",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.35,
-   "memory_mb": 364.7,
-   "cpu_seconds": 4.88,
-   "render_ms": 374.8999999985099,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    }
-   ],
-   "cost": 2.2333264886547384
-  },
-  {
-   "connector": "pydoll",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    0,
-    0
-   ],
-   "library_version": "3.0.1",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.32,
-   "memory_mb": 369.9,
-   "cpu_seconds": 4.81,
-   "render_ms": 378.0999999977648,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": []
-    }
-   ],
-   "cost": 2.2394458728810362
+   "cost": 2.531549695883621
   },
   {
    "connector": "patchright",
@@ -791,7 +2018,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.315256388328144
+   "cost": 2.702609438318858
   },
   {
    "connector": "patchright",
@@ -890,7 +2117,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.328950037129427
+   "cost": 2.718594097591128
   },
   {
    "connector": "seleniumbase",
@@ -989,7 +2216,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.4987585217628983
+   "cost": 2.9168123232660967
   },
   {
    "connector": "patchright",
@@ -1088,7 +2315,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.6427976994571245
+   "cost": 3.084949918344802
   },
   {
    "connector": "cloakbrowser",
@@ -1187,7 +2414,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.89796736299966
+   "cost": 3.3828106410445824
   },
   {
    "connector": "moltskin",
@@ -1286,7 +2513,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.959191582013937
+   "cost": 3.4542779536911823
   },
   {
    "connector": "fortress",
@@ -1385,7 +2612,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.195415328903434
+   "cost": 3.7300230206811955
   },
   {
    "connector": "fortress",
@@ -1484,7 +2711,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.288816620052943
+   "cost": 3.8390507777297826
   },
   {
    "connector": "clearcote",
@@ -1583,7 +2810,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.3654222179687707
+   "cost": 3.92847284476266
   },
   {
    "connector": "invisible-playwright",
@@ -1682,7 +2909,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.4244240072492675
+   "cost": 3.9973459049520397
   },
   {
    "connector": "camoucat",
@@ -1781,7 +3008,7 @@
      "reasons": []
     }
    ],
-   "cost": 4.951053584062776
+   "cost": 5.779387636447802
   },
   {
    "connector": "shardbrowser",
@@ -1882,7 +3109,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.1434721750049017
+   "cost": 2.5020849354508097
   },
   {
    "connector": "moli",
@@ -1984,7 +3211,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.404660177536764
+   "cost": 2.8069708929529016
   },
   {
    "connector": "playwright",
@@ -2087,7 +3314,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.313956829725392
+   "cost": 3.8683970601910262
   },
   {
    "connector": "selenium",
@@ -2190,7 +3417,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.9615231272092815
+   "cost": 4.6243041797394255
   },
   {
    "connector": "selenium",
@@ -2303,7 +3530,7 @@
      "reasons": []
     }
    ],
-   "cost": 1.7318894535289295
+   "cost": 2.0216425303169423
   },
   {
    "connector": "playwright",
@@ -2408,7 +3635,7 @@
      ]
     }
    ],
-   "cost": 2.1408758377301
+   "cost": 2.499054219000004
   },
   {
    "connector": "selenium",
@@ -2520,7 +3747,7 @@
      "reasons": []
     }
    ],
-   "cost": 2.1600496390910284
+   "cost": 2.5214358855781556
   },
   {
    "connector": "playwright",
@@ -2625,7 +3852,7 @@
      ]
     }
    ],
-   "cost": 2.340615688924831
+   "cost": 2.7322114666243547
   },
   {
    "connector": "playwright",
@@ -2730,7 +3957,7 @@
      ]
     }
    ],
-   "cost": 2.644511863899424
+   "cost": 3.0869508703879296
   },
   {
    "connector": "obscura",
@@ -2863,7 +4090,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.7485254971451316
+   "cost": 4.37567106582041
   },
   {
    "connector": "obscura",
@@ -2995,7 +4222,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.7919396255465925
+   "cost": 4.426348577721758
   },
   {
    "connector": "lightpanda",
@@ -3208,7 +4435,7 @@
      ]
     }
    ],
-   "cost": 5.118770988658378
+   "cost": 5.97516493477014
   },
   {
    "connector": "steel",
@@ -3317,7 +4544,7 @@
      ]
     }
    ],
-   "cost": 4.60323467177712
+   "cost": 5.3733770192617705
   },
   {
    "connector": "playwright-stealth",
@@ -3433,7 +4660,7 @@
      ]
     }
    ],
-   "cost": 2.2758726714326274
+   "cost": 2.656636644318812
   },
   {
    "connector": "playwright-stealth",
@@ -3549,7 +4776,7 @@
      ]
     }
    ],
-   "cost": 2.2918592495601695
+   "cost": 2.6752978505470844
   },
   {
    "connector": "playwright-stealth",
@@ -3665,7 +4892,7 @@
      ]
     }
    ],
-   "cost": 2.6981415991674957
+   "cost": 3.1495531072031335
   },
   {
    "connector": "playwright-stealth",
@@ -3778,7 +5005,7 @@
      "reasons": []
     }
    ],
-   "cost": 3.3368356241711625
+   "cost": 3.8951035822497544
   },
   {
    "connector": "blood",
