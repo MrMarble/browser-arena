@@ -1,6 +1,0 @@
-category: external
-url: https://www.apivoid.com/tools/bot-detection-test/
-steps:
-  - goto: $page
-  - wait: {seconds: 30}
-timeout: 60

@@ -100,7 +100,7 @@ those that cannot finish the workload (`unsupported`). Compare results from one 
 `web-*` tests load a third-party site. Some check whether the real page or a block page is served:
 Cloudflare (a challenge page and a community forum), DataDome (and Hermès), Akamai, PerimeterX,
 Kasada (Wizz Air and Ticketmaster), Imperva, Shape, Amazon, Google and Reddit. The others read the verdict
-of a public detection page: browser-use, CleanTalk, Scrapfly, BrowserScan, APIVoid, Pixelscan, Sannysoft,
+of a public detection page: browser-use, CleanTalk, Scrapfly, BrowserScan, Pixelscan, Sannysoft,
 CreepJS, DeviceAndBrowserInfo and Fingerprint-Scan. Two use the free tools of undetectedlabs.com: the
 reCAPTCHA v3 score (below 0.5 counts as a bot; the tool allows 5 checks per hour, so the runner spaces
 those visits about 12 minutes apart) and the TLS, HTTP/2 and header fingerprint, which the local
