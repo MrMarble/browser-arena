@@ -60,22 +60,26 @@ Kameleo, Multilogin, GoLogin, Octo Browser and Surfsky.
 
 ## Tests
 
-| Test | Flags a browser when |
-|---|---|
-| navigator-webdriver | `navigator.webdriver` is true |
-| headless-ua | the user agent or client hints say headless |
-| consistency | window, iframe and worker report different values |
-| engine-features | canvas, layout or audio do not work, or a "Chrome" lacks Chrome features |
-| http-headers | request headers are missing or contradict JavaScript |
-| botd | [BotD](https://github.com/fingerprintjs/BotD) says it is a bot |
-| automation-globals | a variable left by an automation tool is visible |
-| native-functions | built-in functions or `navigator` properties were rewritten |
-| window-screen | window and screen sizes are impossible |
-| notification-permission | the two permission APIs contradict each other |
-| known-browser | the user agent is not the one of a known browser |
-| cdp-debugger | a DevTools client that enabled the `Runtime` domain is listening |
-| launch-switches | popup blocking or the limit on history changes is turned off |
-| user-activation | the page counts as used although nobody clicked or typed (does not block the websites) |
+| Test | Weight | Flags a browser when |
+|---|--:|---|
+| navigator-webdriver | 3 | `navigator.webdriver` is true |
+| headless-ua | 3 | the user agent or client hints say headless |
+| consistency | 2 | window, iframe and worker report different values |
+| engine-features | 2 | canvas, layout or audio do not work, or a "Chrome" lacks Chrome features |
+| http-headers | 2 | request headers are missing or contradict JavaScript |
+| botd | 3 | [BotD](https://github.com/fingerprintjs/BotD) says it is a bot |
+| automation-globals | 3 | a variable left by an automation tool is visible |
+| native-functions | 2 | built-in functions or `navigator` properties were rewritten |
+| window-screen | 1 | window and screen sizes are impossible |
+| notification-permission | 1 | the two permission APIs contradict each other |
+| known-browser | 2 | the user agent is not the one of a known browser |
+| cdp-debugger | 2 | a DevTools client that enabled the `Runtime` domain is listening |
+| launch-switches | 1 | popup blocking or the limit on history changes is turned off |
+| user-activation | 1 | the page counts as used although nobody clicked or typed (does not block the websites) |
+
+The local score (0 to 100) is the weight of the tests passed over the weight of all of them: 3 for what
+gives a bot away on its own, 2 for a serious inconsistency or trace, 1 for a weak hint that a person could also
+set off. The weights are our judgement, not a measurement.
 
 A test must not flag a normal browser: check new ones with `arena serve`.
 
@@ -85,7 +89,7 @@ Every run records the launch time and the peak memory and CPU time of the connec
 and browser together). The `performance` test does the same fixed JavaScript, layout and canvas work
 in every browser, three times by default.
 
-`arena report` orders the entries by local tests passed, then by the share of websites passed (entries
+`arena report` orders the entries by their local score, then by the share of websites passed (entries
 without website results go after those with them), and breaks ties with performance: the `Cost` column is the geometric mean of
 memory, CPU time and render time, relative to the best entry (1.0 is the best). Engines that do not render
 have no render time and go last in a tie, as do

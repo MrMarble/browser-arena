@@ -158,7 +158,7 @@ arena site                          # static website (GitHub Pages, from docs/)
 - Score per category, browser and mode: `human / (human + detected)`.
 - **Coverage** (tests with a verdict over the total) is shown next to the score, so that skipping tests does not raise it.
 - No global score in the first version.
-- Ties in tests passed are broken by performance: memory, CPU time and render time in the `performance` test, as a geometric mean relative to the best entry. Memory is the peak of process and shared memory of the whole connector container.
+- Local tests give a score from 0 to 100, each test weighing 1 to 3 (`weight` in its `test.yaml`) by how surely it gives a bot away. Ties in that score are broken by websites passed, then by performance: memory, CPU time and render time in the `performance` test, as a geometric mean relative to the best entry. Memory is the peak of process and shared memory of the whole connector container.
 - Raw results (JSON) are published with versions and environment. The ranking is published in the project README; later, a basic static website can show the details.
 
 ## 9. Where it runs

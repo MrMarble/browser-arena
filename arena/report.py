@@ -1,4 +1,4 @@
-"""Ranking from raw results: tests passed first, performance to break ties."""
+"""Ranking from raw results: score in the local tests first, performance to break ties."""
 
 import json
 import math
@@ -77,7 +77,21 @@ def collect(results: list[dict]) -> list[dict]:
     return rows
 
 
+def local_score(row: dict, tests: dict[str, dict]) -> float | None:
+    """0 to 100: the weight of the local tests passed over the weight of those run."""
+    total = passed = 0
+    for test in row.get("tests", []):
+        if not test["external"]:
+            weight = tests.get(test["test"], {}).get("weight", 1)
+            total += weight
+            passed += weight * (test["verdict"] == "human")
+    return round(100 * passed / total, 1) if total else None
+
+
 def rank(rows: list[dict]) -> list[dict]:
+    tests = load_tests()
+    for row in rows:
+        row["score"] = local_score(row, tests)
     best = {name: min((row[name] for row in rows if name in row), default=0) for name in TIEBREAKERS}
     for row in rows:
         if all(name in row for name in TIEBREAKERS):
@@ -88,8 +102,8 @@ def rank(rows: list[dict]) -> list[dict]:
         def share(score):
             return score[0] / score[1] if score[1] else 0
 
-        # Among equals in the local tests, those with website results go first, by the share they passed.
-        passed = (-share(row["local"]), -row["local"][1], not row["web"][1], -share(row["web"]))
+        # Among equals in the local score, those with website results go first, by the share they passed.
+        passed = (-(row["score"] or 0), -row["local"][1], not row["web"][1], -share(row["web"]))
         return (*passed, row.get("cost", math.inf))
 
     return sorted(rows, key=key)
@@ -102,13 +116,16 @@ def markdown(rows: list[dict]) -> str:
     def score(passed_total):
         return "{}/{}".format(*passed_total) if passed_total[1] else "-"
 
+    def points(row):
+        return "-" if row["score"] is None else f"{row['score']:.0f}"
+
     lines = [
         "| # | Connector | Browser | Mode | Local | Web | Memory MB | CPU s | Render ms | Launch s | Cost |",
         "|--:|---|---|---|--:|--:|--:|--:|--:|--:|--:|",
     ]
     for position, row in enumerate(rank(rows), 1):
         lines.append(
-            f"| {position} | {row['connector']} | {row['browser']} | {row['mode']} | {score(row['local'])} "
+            f"| {position} | {row['connector']} | {row['browser']} | {row['mode']} | {points(row)} "
             f"| {score(row['web'])} | {cell(row, 'memory_mb', '.0f')} | {cell(row, 'cpu_seconds', '.1f')} "
             f"| {cell(row, 'render_ms', '.0f')} | {cell(row, 'launch_seconds', '.1f')} | {cell(row, 'cost', '.2f')} |"
         )
@@ -164,15 +181,18 @@ def entry_html(position: int, entry: dict, repos: dict[str, str]) -> str:
         number("cost", ".2f"),
     ]
     versions = "library {}, browser {}".format(*(entry.get(k, "?") for k in ("library_version", "browser_version")))
+    passed = f"{score(entry['local'])} local tests passed"
+    points = "-" if entry["score"] is None else f"{entry['score']:.0f}"
+    local = "" if entry["score"] is None else entry["score"]
     return (
         f'<tbody data-mode="{mode}" data-name="{connector} {browser}">\n'
         f'<tr class="entry"><td>{position}</td><td class="name"><input class="open" type="checkbox" id="e{position}">'
         f'<label for="e{position}">{connector}</label></td><td class="name">{browser}</td><td class="name">{mode}</td>'
         # Passed tests sort by share, which the text does not give.
-        + "".join(f'<td data-value="{share(entry[key])}">{score(entry[key])}</td>' for key in ("local", "web"))
+        + f'<td data-value="{local}">{points}</td><td data-value="{share(entry["web"])}">{score(entry["web"])}</td>'
         + "".join(f"<td>{cell}</td>" for cell in cells)
         + f'<td class="name dim">{escape({"github-actions": "GitHub", "local": "local"}.get(machine, "-"))}</td>'
-        + f'</tr>\n<tr class="detail"><td colspan="12"><div class="dim">{link}{escape(versions)}</div>'
+        + f'</tr>\n<tr class="detail"><td colspan="12"><div class="dim">{link}{escape(versions)} · {passed}</div>'
         + f'<div class="dim">{escape(sources)}</div><ul>'
         + "".join(map(test_html, entry["tests"]))
         + "</ul></td></tr>\n</tbody>"

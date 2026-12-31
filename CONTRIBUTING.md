@@ -45,7 +45,7 @@ folder to the `ty` overrides in `pyproject.toml`.
 
 ## Add a test
 
-A folder in `suite/<name>/` with `test.yaml` (category and steps), `page.html` (collects signals and posts
+A folder in `suite/<name>/` with `test.yaml` (category, `weight` from 1 to 3 as the README explains, and steps), `page.html` (collects signals and posts
 them) and `rule.py` (`check(signals)` returns the reasons to flag a browser, empty if none).
 [`suite/navigator-webdriver/`](suite/navigator-webdriver/) is a short example.
 

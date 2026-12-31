@@ -40,7 +40,9 @@ __ROWS__
 <p class="dim" id="empty" hidden>No entry matches.</p>
 <h2>How to read it</h2>
 <ul>
-  <li>Entries are ordered by local tests passed, then by the share of websites passed; those that have not
+  <li><b>Local</b> is a score from 0 to 100: the weight of the local tests passed over the weight of all of
+    them. A test that gives a bot away on its own weighs 3, a serious inconsistency 2 and a weak hint 1.</li>
+  <li>Entries are ordered by that score, then by the share of websites passed; those that have not
     visited them go after those that have. Ties are broken by performance.</li>
   <li><b>Machine</b> is where the performance figures were measured. Compare them only between entries of the
     same machine. Select an entry to see when each group of tests ran.</li>
