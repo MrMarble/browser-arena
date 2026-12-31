@@ -2,3 +2,4 @@ name: steel
 # The Steel Browser server in its official image, with its own Chromium.
 browsers: [default]
 modes: [headless, headed]
+repo: https://github.com/steel-dev/steel-browser

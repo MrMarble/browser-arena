@@ -2,3 +2,4 @@ name: selenium
 # Stock Selenium. It has no browser of its own (no `default`).
 browsers: [chrome, chromium, firefox]
 modes: [headless, headed]
+repo: https://github.com/SeleniumHQ/selenium

@@ -1,5 +1,6 @@
 import argparse
 import json
+import os
 import random
 import sys
 import time
@@ -80,12 +81,13 @@ def pace(name: str, test: dict) -> None:
 
 def run_entry(server, entry: tuple[str, str, str], names: list[str], tests: dict, runs: int) -> list[dict]:
     connector, browser, mode = entry
+    machine = "github-actions" if os.environ.get("GITHUB_ACTIONS") else "local"
     results = []
     for test in names:
         for attempt in range(1, max(runs, tests[test].get("runs", 1)) + 1):
             pace(test, tests[test])
             result = runner.run_test(server, connector, test, tests[test], browser, mode)
-            results.append(result | {"attempt": attempt})
+            results.append(result | {"attempt": attempt, "date": f"{datetime.now(UTC):%Y-%m-%d}", "machine": machine})
             if result["external"]:
                 time.sleep(EXTERNAL_PAUSE)
             detail = result.get("error") or "; ".join(result.get("reasons", []))

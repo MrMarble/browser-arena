@@ -2,3 +2,4 @@ name: shardbrowser
 # A closed-source patched Chromium, run by the MIT-licensed `shardx` SDK.
 browsers: [default]
 modes: [headless, headed]
+repo: https://github.com/ProxyShard/ShardBrowser

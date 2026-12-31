@@ -2,3 +2,4 @@ name: moli
 # Moli: its own engine, headless only.
 browsers: [default]
 modes: [headless]
+repo: https://github.com/lexmount/moli

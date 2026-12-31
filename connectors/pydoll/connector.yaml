@@ -2,3 +2,4 @@ name: pydoll
 # Speaks CDP to an installed Chromium-based browser.
 browsers: [chrome, chromium]
 modes: [headless, headed]
+repo: https://github.com/autoscrape-labs/pydoll

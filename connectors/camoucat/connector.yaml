@@ -2,3 +2,4 @@ name: camoucat
 # Camoucat, formerly Camoufox. A patched Firefox.
 browsers: [default]
 modes: [headless, headed]
+repo: https://github.com/daijro/camoucat

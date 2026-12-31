@@ -8,7 +8,8 @@
           --good: light-dark(#1a6b34, #6fcf8a); --bad: light-dark(#a8261d, #ff8a7a); --odd: light-dark(#85600a, #e2b75a); }
   body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
   h1 { font-size: 22px; margin: 0; } h2 { font-size: 16px; margin-top: 32px; }
-  p, li { max-width: 75ch; } .dim { color: var(--dim); }
+  p, li { max-width: 75ch; } .dim, .updated { color: var(--dim); }
+  .updated { font-size: 14px; font-weight: 400; margin-left: 8px; white-space: nowrap; }
   label { margin-right: 16px; }
   .scroll { overflow-x: auto; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
@@ -26,21 +27,23 @@
   input.open + label { margin: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .human { color: var(--good); } .detected, .error { color: var(--bad); } .unsupported { color: var(--odd); }
 </style>
-<h1>browser-arena</h1>
+<h1>browser-arena <span class="updated">Updated __GENERATED__</span></h1>
 <p>Browser automation libraries and patched browsers against bot detection tests.
-  <span class="dim">Updated __GENERATED__.</span></p>
+  <a href="https://github.com/MrMarble/browser-arena">Code and method on GitHub</a>.</p>
 <p id="filters" hidden><label>Mode <select id="mode"><option value="">all</option><option>headed</option><option>headless</option></select></label>
   <label>Search <input id="search" type="search" placeholder="connector or browser"></label></p>
 <div class="scroll"><table>
   <thead><tr><th>#</th><th class="name">Connector</th><th class="name">Browser</th><th class="name">Mode</th>
-    <th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th></tr></thead>
+    <th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th><th class="name">Machine</th></tr></thead>
 __ROWS__
 </table></div>
 <p class="dim" id="empty" hidden>No entry matches.</p>
 <h2>How to read it</h2>
 <ul>
-  <li>Entries are ordered by local tests passed, then by websites passed (only when all entries visited the
-    same number of them). Ties are broken by performance.</li>
+  <li>Entries are ordered by local tests passed, then by the share of websites passed; those that have not
+    visited them go after those that have. Ties are broken by performance.</li>
+  <li><b>Machine</b> is where the performance figures were measured. Compare them only between entries of the
+    same machine. Select an entry to see when each group of tests ran.</li>
   <li><b>Cost</b> is the geometric mean of memory, CPU time and render time in one fixed workload, relative to
     the best entry: 1.0 would be the best at all three. Small differences are noise. Engines that do not render
     have no cost.</li>

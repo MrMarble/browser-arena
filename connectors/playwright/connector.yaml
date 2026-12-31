@@ -1,3 +1,4 @@
 name: playwright
 browsers: [default, chrome, chromium, firefox]
 modes: [headless, headed]
+repo: https://github.com/microsoft/playwright-python

@@ -2,3 +2,4 @@ name: zendriver
 # A fork of nodriver: Chromium-based browsers only.
 browsers: [chrome, chromium]
 modes: [headless, headed]
+repo: https://github.com/cdpdriver/zendriver

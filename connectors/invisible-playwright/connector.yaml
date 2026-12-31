@@ -2,3 +2,4 @@ name: invisible-playwright
 # A patched Firefox. Non-commercial license; the engine sends an anonymous launch counter.
 browsers: [default]
 modes: [headless, headed]
+repo: https://github.com/oss-invisible/playwright

@@ -2,3 +2,4 @@ name: blood
 # Blood Browser: its own engine, headless only.
 browsers: [default]
 modes: [headless]
+repo: https://github.com/context-dot-dev/blood-browser

@@ -39,7 +39,12 @@ def summary(test: str, attempts: list[dict]) -> dict:
         "verdict": worst["verdict"],
         # A reason is a label: the cap keeps page text out if a rule ever captures too much.
         "reasons": [URL_QUERY.sub("", reason)[:REASON_LENGTH] for reason in reasons],
-    }
+    } | provenance(worst)
+
+
+def provenance(result: dict) -> dict:
+    """When and where a result was measured, as far as it says."""
+    return {key: result[key] for key in ("date", "machine") if key in result}
 
 
 def collect(results: list[dict]) -> list[dict]:
@@ -59,6 +64,7 @@ def collect(results: list[dict]) -> list[dict]:
                 row.update({key: result[key] for key in ("library_version", "browser_version") if key in result})
             if values[0]["category"] == PERFORMANCE:
                 for result in (r for r in values if r["verdict"] == "measured"):
+                    row["performance"] = provenance(result)
                     for name, value in measurements(result).items():
                         measured[name].append(value)
                 continue
@@ -77,15 +83,13 @@ def rank(rows: list[dict]) -> list[dict]:
         if all(name in row for name in TIEBREAKERS):
             # Geometric mean of the ratios to the best entry: 1.0 is the best at everything.
             row["cost"] = math.prod(row[name] / best[name] for name in TIEBREAKERS) ** (1 / len(TIEBREAKERS))
-    # Websites only count when every entry visited the same number of them.
-    # Only the entries that pass every local test visit them.
-    web = len({row["web"][1] for row in rows if row["local"][1] and row["local"][0] == row["local"][1]}) == 1
 
     def key(row):
         def share(score):
             return score[0] / score[1] if score[1] else 0
 
-        passed = (-share(row["local"]), -row["local"][1], -share(row["web"]) if web else 0)
+        # Among equals in the local tests, those with website results go first, by the share they passed.
+        passed = (-share(row["local"]), -row["local"][1], not row["web"][1], -share(row["web"]))
         return (*passed, row.get("cost", math.inf))
 
     return sorted(rows, key=key)
@@ -113,11 +117,12 @@ def markdown(rows: list[dict]) -> str:
 
 def page(data: dict) -> str:
     template = (Path(__file__).parent / "site.html").read_text()
-    rows = "\n".join(entry_html(position, entry) for position, entry in enumerate(data["entries"], 1))
+    repos = {name: manifest["repo"] for name, manifest in load_connectors().items()}
+    rows = "\n".join(entry_html(position, entry, repos) for position, entry in enumerate(data["entries"], 1))
     return template.replace("__GENERATED__", data["generated"]).replace("__ROWS__", rows)
 
 
-def entry_html(position: int, entry: dict) -> str:
+def entry_html(position: int, entry: dict, repos: dict[str, str]) -> str:
     """A row of the ranking and its hidden detail. Everything is escaped: reasons can quote third-party pages."""
 
     def number(key, form):
@@ -136,6 +141,21 @@ def entry_html(position: int, entry: dict) -> str:
     def share(passed_total):
         return passed_total[0] / passed_total[1] if passed_total[1] else ""
 
+    def measured(results):
+        """Where and when a group of results comes from, e.g. "GitHub Actions 2026-12-31"."""
+        names = {"github-actions": "GitHub Actions", "local": "a local machine"}
+        found = {(r["machine"], r["date"]) for r in results if "machine" in r and "date" in r}
+        return ", ".join(f"{names.get(machine, machine)} {date}" for machine, date in sorted(found))
+
+    groups = {
+        "Performance": [entry.get("performance", {})],
+        "Local tests": [t for t in entry["tests"] if not t["external"]],
+        "Websites": [t for t in entry["tests"] if t["external"]],
+    }
+    sources = " · ".join(f"{name}: {found}" for name, group in groups.items() if (found := measured(group)))
+    repo = repos.get(entry["connector"])
+    link = f'<a href="{escape(repo)}">{connector} repository</a> · ' if repo else ""
+    machine = entry.get("performance", {}).get("machine")
     cells = [
         number("memory_mb", ".0f"),
         number("cpu_seconds", ".1f"),
@@ -151,7 +171,9 @@ def entry_html(position: int, entry: dict) -> str:
         # Passed tests sort by share, which the text does not give.
         + "".join(f'<td data-value="{share(entry[key])}">{score(entry[key])}</td>' for key in ("local", "web"))
         + "".join(f"<td>{cell}</td>" for cell in cells)
-        + f'</tr>\n<tr class="detail"><td colspan="11"><div class="dim">{escape(versions)}</div><ul>'
+        + f'<td class="name dim">{escape({"github-actions": "GitHub", "local": "local"}.get(machine, "-"))}</td>'
+        + f'</tr>\n<tr class="detail"><td colspan="12"><div class="dim">{link}{escape(versions)}</div>'
+        + f'<div class="dim">{escape(sources)}</div><ul>'
         + "".join(map(test_html, entry["tests"]))
         + "</ul></td></tr>\n</tbody>"
     )

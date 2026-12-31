@@ -2,3 +2,4 @@ name: playwright-stealth
 # tf-playwright-stealth applied to stock Playwright, with the same browsers.
 browsers: [default, chrome, chromium, firefox]
 modes: [headless, headed]
+repo: https://github.com/Mattwmaster58/playwright_stealth

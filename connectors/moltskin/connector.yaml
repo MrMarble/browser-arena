@@ -2,3 +2,4 @@ name: moltskin
 # Ships its own patched Chromium.
 browsers: [default]
 modes: [headless, headed]
+repo: https://github.com/yushui2022/Moltskin-Browser
