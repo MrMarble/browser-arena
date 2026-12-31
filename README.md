@@ -154,3 +154,9 @@ uv run --group connectors ty check
 ```
 
 Changes in `suite/` apply immediately. If you change `arena/` or a connector, run `uv run arena build`.
+
+## License
+
+[MIT](LICENSE). It covers the code of this repository. The libraries and browsers the connectors install keep
+their own licenses, some of them copyleft, non-commercial or closed, and `suite/botd/` includes BotD under its
+MIT license.
