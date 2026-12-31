@@ -13,9 +13,9 @@ on:
         type: boolean
         default: true
       publish:
-        description: "Commit the new ranking to docs/ (only when all connectors run)"
+        description: "Update the website with these results"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -92,6 +92,7 @@ jobs:
           pattern: results-*
           path: results
           merge-multiple: true
+      # `site` updates docs/data.json with what this run measured and keeps the rest.
       - name: Ranking
         run: |
           uv run --no-dev arena report results/*.json | tee -a "$GITHUB_STEP_SUMMARY"
@@ -101,10 +102,12 @@ jobs:
           name: site
           path: docs/
       - name: Publish
-        if: ${{ inputs.publish && inputs.connectors == '' }}
+        if: ${{ inputs.publish }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs
-          git diff --cached --quiet || git commit -m "Update the ranking"
+          git diff --cached --quiet && exit 0
+          git commit -m "Update the ranking"
+          git pull --rebase
           git push

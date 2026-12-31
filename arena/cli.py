@@ -120,7 +120,7 @@ def main() -> None:
     )
     ranking = commands.add_parser("report", help="ranking from the results of previous runs")
     ranking.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
-    website = commands.add_parser("site", help="static website with the ranking")
+    website = commands.add_parser("site", help="add results to the static website with the ranking")
     website.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
     website.add_argument("--out", type=Path, default=runner.ROOT / "docs", help="default: docs/")
     serve = commands.add_parser("serve", help="manual mode: open the tests in your own browser")

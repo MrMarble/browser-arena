@@ -25,6 +25,10 @@ The `arena` workflow runs on demand only (Actions tab, or `gh workflow run arena
 connector that builds its own images, so browsers are up to date. No image is pushed anywhere: several
 contain browsers whose licenses do not allow redistribution.
 
+The run updates the website with what it measured and keeps everything else, so running a few connectors is
+enough to refresh them. Turn `publish` off to leave the website alone. `arena site` does the same locally;
+delete `docs/data.json` first to start over.
+
 ```sh
 gh workflow run arena.yml -f connectors="nodriver moli" -f external=false
 ```
