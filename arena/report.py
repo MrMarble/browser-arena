@@ -120,13 +120,14 @@ def markdown(rows: list[dict]) -> str:
         return "-" if row["score"] is None else f"{row['score']:.0f}"
 
     lines = [
-        "| # | Connector | Browser | Mode | Local | Web | Memory MB | CPU s | Render ms | Launch s | Cost |",
-        "|--:|---|---|---|--:|--:|--:|--:|--:|--:|--:|",
+        "| # | Connector | Browser | Mode | Score | Local | Web | Memory MB | CPU s | Render ms | Launch s | Cost |",
+        "|--:|---|---|---|--:|--:|--:|--:|--:|--:|--:|--:|",
     ]
     for position, row in enumerate(rank(rows), 1):
         lines.append(
             f"| {position} | {row['connector']} | {row['browser']} | {row['mode']} | {points(row)} "
-            f"| {score(row['web'])} | {cell(row, 'memory_mb', '.0f')} | {cell(row, 'cpu_seconds', '.1f')} "
+            f"| {score(row['local'])} | {score(row['web'])} "
+            f"| {cell(row, 'memory_mb', '.0f')} | {cell(row, 'cpu_seconds', '.1f')} "
             f"| {cell(row, 'render_ms', '.0f')} | {cell(row, 'launch_seconds', '.1f')} | {cell(row, 'cost', '.2f')} |"
         )
     return "\n".join(lines)
@@ -183,16 +184,17 @@ def entry_html(position: int, entry: dict, repos: dict[str, str]) -> str:
     versions = "library {}, browser {}".format(*(entry.get(k, "?") for k in ("library_version", "browser_version")))
     passed = f"{score(entry['local'])} local tests passed"
     points = "-" if entry["score"] is None else f"{entry['score']:.0f}"
-    local = "" if entry["score"] is None else entry["score"]
+    value = "" if entry["score"] is None else entry["score"]
     return (
         f'<tbody data-mode="{mode}" data-name="{connector} {browser}">\n'
         f'<tr class="entry"><td>{position}</td><td class="name"><input class="open" type="checkbox" id="e{position}">'
         f'<label for="e{position}">{connector}</label></td><td class="name">{browser}</td><td class="name">{mode}</td>'
         # Passed tests sort by share, which the text does not give.
-        + f'<td data-value="{local}">{points}</td><td data-value="{share(entry["web"])}">{score(entry["web"])}</td>'
+        + f'<td data-value="{value}">{points}</td>'
+        + "".join(f'<td data-value="{share(entry[key])}">{score(entry[key])}</td>' for key in ("local", "web"))
         + "".join(f"<td>{cell}</td>" for cell in cells)
         + f'<td class="name dim">{escape({"github-actions": "GitHub", "local": "local"}.get(machine, "-"))}</td>'
-        + f'</tr>\n<tr class="detail"><td colspan="12"><div class="dim">{link}{escape(versions)} · {passed}</div>'
+        + f'</tr>\n<tr class="detail"><td colspan="13"><div class="dim">{link}{escape(versions)} · {passed}</div>'
         + f'<div class="dim">{escape(sources)}</div><ul>'
         + "".join(map(test_html, entry["tests"]))
         + "</ul></td></tr>\n</tbody>"

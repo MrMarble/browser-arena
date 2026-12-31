@@ -89,7 +89,7 @@ Every run records the launch time and the peak memory and CPU time of the connec
 and browser together). The `performance` test does the same fixed JavaScript, layout and canvas work
 in every browser, three times by default.
 
-`arena report` orders the entries by their local score, then by the share of websites passed (entries
+`arena report` shows that score and the count of tests passed. It orders the entries by their local score, then by the share of websites passed (entries
 without website results go after those with them), and breaks ties with performance: the `Cost` column is the geometric mean of
 memory, CPU time and render time, relative to the best entry (1.0 is the best). Engines that do not render
 have no render time and go last in a tie, as do

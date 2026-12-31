@@ -34,14 +34,16 @@
   <label>Search <input id="search" type="search" placeholder="connector or browser"></label></p>
 <div class="scroll"><table>
   <thead><tr><th>#</th><th class="name">Connector</th><th class="name">Browser</th><th class="name">Mode</th>
-    <th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th><th class="name">Machine</th></tr></thead>
+    <th>Score</th><th>Local</th><th>Web</th><th>Memory MB</th><th>CPU s</th><th>Render ms</th><th>Launch s</th><th>Cost</th><th class="name">Machine</th></tr></thead>
 __ROWS__
 </table></div>
 <p class="dim" id="empty" hidden>No entry matches.</p>
 <h2>How to read it</h2>
 <ul>
-  <li><b>Local</b> is a score from 0 to 100: the weight of the local tests passed over the weight of all of
-    them. A test that gives a bot away on its own weighs 3, a serious inconsistency 2 and a weak hint 1.</li>
+  <li><b>Score</b> goes from 0 to 100 and covers the local tests only: the weight of those passed over the
+    weight of those run. A test that gives a bot away on its own weighs 3, a serious inconsistency 2 and a weak
+    hint 1. Websites are counted apart, as their results depend on the machine's IP address.</li>
+  <li><b>Local</b> and <b>Web</b> count the tests passed over the tests run.</li>
   <li>Entries are ordered by that score, then by the share of websites passed; those that have not
     visited them go after those that have. Ties are broken by performance.</li>
   <li><b>Machine</b> is where the performance figures were measured. Compare them only between entries of the
@@ -93,7 +95,7 @@ __ROWS__
     table.append(...entries);
   };
   headers.forEach((header, column) => {
-    const higherIsBetter = ["Local", "Web"].includes(header.textContent);
+    const higherIsBetter = ["Score", "Local", "Web"].includes(header.textContent);
     const button = document.createElement("button");
     button.textContent = header.textContent;
     header.replaceChildren(button);
