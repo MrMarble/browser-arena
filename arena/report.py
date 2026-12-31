@@ -216,11 +216,12 @@ def update(published: list[dict], rows: list[dict]) -> list[dict]:
         tests = {t["test"]: t for t in old["tests"] if t["test"] in known and not (failed and t["external"])}
         tests |= {t["test"]: t for t in row["tests"]}
         merged[key] = old | row | {"tests": [tests[name] for name in sorted(tests)]}
-        for column, external in (("local", False), ("web", True)):
-            verdicts = [t["verdict"] for t in tests.values() if t["external"] == external]
-            merged[key][column] = [verdicts.count("human"), len(verdicts)]
     for row in merged.values():
         row.pop("cost", None)  # relative to the other entries, so `rank` computes it again
+        row["tests"] = [t for t in row["tests"] if t["test"] in known]
+        for column, external in (("local", False), ("web", True)):
+            verdicts = [t["verdict"] for t in row["tests"] if t["external"] == external]
+            row[column] = [verdicts.count("human"), len(verdicts)]
     return list(merged.values())
 
 

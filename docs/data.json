@@ -2,6 +2,2266 @@
  "generated": "2026-12-31",
  "entries": [
   {
+   "connector": "camoucat",
+   "browser": "default",
+   "mode": "headed",
+   "local": [
+    14,
+    14
+   ],
+   "web": [
+    22,
+    24
+   ],
+   "library_version": "0.5.13",
+   "browser_version": "159.0-beta.54",
+   "launch_seconds": 1.98,
+   "memory_mb": 1278.4,
+   "cpu_seconds": 9.36,
+   "render_ms": 329,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "cdp-debugger",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "launch-switches",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "user-activation",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "local"
+   },
+   "score": 100.0,
+   "cost": 5.43035745698327
+  },
+  {
+   "connector": "pydoll",
+   "browser": "chrome",
+   "mode": "headed",
+   "local": [
+    14,
+    14
+   ],
+   "web": [
+    20,
+    24
+   ],
+   "library_version": "3.0.1",
+   "browser_version": "159.0.8154.112",
+   "launch_seconds": 0.22,
+   "memory_mb": 385.2,
+   "cpu_seconds": 3.17,
+   "render_ms": 231.80000000447035,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "cdp-debugger",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "launch-switches",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "user-activation",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Prove your humanity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "local"
+   },
+   "score": 100.0,
+   "cost": 2.258058761957233
+  },
+  {
+   "connector": "patchright",
+   "browser": "default",
+   "mode": "headed",
+   "local": [
+    14,
+    14
+   ],
+   "web": [
+    20,
+    24
+   ],
+   "library_version": "1.66.1",
+   "browser_version": "161.0.8219.4",
+   "launch_seconds": 0.51,
+   "memory_mb": 449.8,
+   "cpu_seconds": 2.96,
+   "render_ms": 233.29999999701977,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "cdp-debugger",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "launch-switches",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "user-activation",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Prove your humanity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "local"
+   },
+   "score": 100.0,
+   "cost": 2.329114731916713
+  },
+  {
+   "connector": "patchright",
+   "browser": "chrome",
+   "mode": "headed",
+   "local": [
+    14,
+    14
+   ],
+   "web": [
+    20,
+    24
+   ],
+   "library_version": "1.66.1",
+   "browser_version": "159.0.8154.112",
+   "launch_seconds": 0.51,
+   "memory_mb": 437.8,
+   "cpu_seconds": 3.09,
+   "render_ms": 237.40000000596046,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "cdp-debugger",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "launch-switches",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "user-activation",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Prove your humanity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "local"
+   },
+   "score": 100.0,
+   "cost": 2.3551608087448237
+  },
+  {
+   "connector": "pydoll",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    14,
+    14
+   ],
+   "web": [
+    20,
+    24
+   ],
+   "library_version": "3.0.1",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.27,
+   "memory_mb": 373.3,
+   "cpu_seconds": 4.14,
+   "render_ms": 330.8999999910593,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "cdp-debugger",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "launch-switches",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "user-activation",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Prove your humanity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "local"
+   },
+   "score": 100.0,
+   "cost": 2.750219021232547
+  },
+  {
+   "connector": "patchright",
+   "browser": "chromium",
+   "mode": "headed",
+   "local": [
+    14,
+    14
+   ],
+   "web": [
+    19,
+    24
+   ],
+   "library_version": "1.66.1",
+   "browser_version": "156.0.8078.159",
+   "launch_seconds": 0.57,
+   "memory_mb": 417.7,
+   "cpu_seconds": 4.15,
+   "render_ms": 321.8999999985099,
+   "tests": [
+    {
+     "test": "automation-globals",
+     "category": "protocol",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "botd",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "cdp-debugger",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "consistency",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "engine-features",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "headless-ua",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "http-headers",
+     "category": "network",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "known-browser",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "launch-switches",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "native-functions",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "navigator-webdriver",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "notification-permission",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "user-activation",
+     "category": "automation",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-akamai",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-amazon",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browser-use",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-browserscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cleantalk",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-cloudflare-challenge",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Performing security verification"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-creepjs",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-datadome-hermes",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "empty block page"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-deviceandbrowserinfo",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-fingerprint-scan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-google",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-imperva",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-kasada",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-perimeterx",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-pixelscan",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-recaptcha",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-reddit",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: Prove your humanity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-sannysoft",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-scrapfly",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-shape",
+     "category": "external",
+     "external": true,
+     "verdict": "detected",
+     "reasons": [
+      "block page: noticed some unusual activity"
+     ],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-ticketmaster",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "web-tls-fingerprint",
+     "category": "external",
+     "external": true,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    },
+    {
+     "test": "window-screen",
+     "category": "fingerprint",
+     "external": false,
+     "verdict": "human",
+     "reasons": [],
+     "date": "2026-12-31",
+     "machine": "local"
+    }
+   ],
+   "performance": {
+    "date": "2026-12-31",
+    "machine": "local"
+   },
+   "score": 100.0,
+   "cost": 2.831349173265854
+  },
+  {
    "connector": "moltskin",
    "browser": "default",
    "mode": "headed",
@@ -11,7 +2271,7 @@
    ],
    "web": [
     19,
-    25
+    24
    ],
    "library_version": "1.0.21",
    "browser_version": "159.0.8154.113",
@@ -125,17 +2385,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -374,7 +2623,7 @@
    ],
    "web": [
     19,
-    25
+    24
    ],
    "library_version": "2.1.9",
    "browser_version": "159.0.8154.58",
@@ -488,17 +2737,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -729,371 +2967,6 @@
    "cost": 2.7339333164492836
   },
   {
-   "connector": "pydoll",
-   "browser": "chrome",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    18,
-    25
-   ],
-   "library_version": "3.0.1",
-   "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.45,
-   "memory_mb": 377.2,
-   "cpu_seconds": 3.97,
-   "render_ms": 276.1000000000349,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-akamai",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Access Denied"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-amazon",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browser-use",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browserscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cleantalk",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare-challenge",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-creepjs",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome-hermes",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-deviceandbrowserinfo",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-fingerprint-scan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-google",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-imperva",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-kasada",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-perimeterx",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-pixelscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-recaptcha",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "reCAPTCHA v3 score 0.1"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-reddit",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: blocked by network security"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-sannysoft",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-scrapfly",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-shape",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-ticketmaster",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: <abuse-component"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-tls-fingerprint",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "score": 100.0,
-   "cost": 2.562074660404614
-  },
-  {
    "connector": "clearcote",
    "browser": "default",
    "mode": "headed",
@@ -1103,7 +2976,7 @@
    ],
    "web": [
     18,
-    25
+    24
    ],
    "library_version": "0.84.0",
    "browser_version": "158.0.0.0",
@@ -1217,17 +3090,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -1459,738 +3321,6 @@
    "cost": 3.639625768686623
   },
   {
-   "connector": "camoucat",
-   "browser": "default",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    18,
-    25
-   ],
-   "library_version": "0.5.13",
-   "browser_version": "159.0-beta.54",
-   "launch_seconds": 1.69,
-   "memory_mb": 1277.2,
-   "cpu_seconds": 6.83,
-   "render_ms": 207,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-akamai",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Access Denied"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-amazon",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browser-use",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browserscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cleantalk",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare-challenge",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-creepjs",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome-hermes",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-deviceandbrowserinfo",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-fingerprint-scan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-google",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-imperva",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-kasada",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-perimeterx",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-pixelscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-recaptcha",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no score on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-reddit",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: blocked by network security"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-sannysoft",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-scrapfly",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-shape",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-ticketmaster",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: <abuse-component"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-tls-fingerprint",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "score": 100.0,
-   "cost": 4.187925060291897
-  },
-  {
-   "connector": "patchright",
-   "browser": "default",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    17,
-    25
-   ],
-   "library_version": "1.66.1",
-   "browser_version": "161.0.8219.4",
-   "launch_seconds": 0.56,
-   "memory_mb": 439.9,
-   "cpu_seconds": 2.48,
-   "render_ms": 170.09999999997672,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-akamai",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-amazon",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browser-use",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browserscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cleantalk",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare-challenge",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-creepjs",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "empty block page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome-hermes",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "empty block page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-deviceandbrowserinfo",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-fingerprint-scan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-google",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-imperva",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-kasada",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-perimeterx",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-pixelscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-recaptcha",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "reCAPTCHA v3 score 0.1"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-reddit",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: blocked by network security"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-sannysoft",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-scrapfly",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-shape",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-ticketmaster",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: <abuse-component"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-tls-fingerprint",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "score": 100.0,
-   "cost": 1.961638157918153
-  },
-  {
    "connector": "nodriver",
    "browser": "chrome",
    "mode": "headed",
@@ -2200,7 +3330,7 @@
    ],
    "web": [
     17,
-    25
+    24
    ],
    "library_version": "0.50.99",
    "browser_version": "159.0.8154.112",
@@ -2316,17 +3446,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -2567,7 +3686,7 @@
    ],
    "web": [
     17,
-    25
+    24
    ],
    "library_version": "0.50.99",
    "browser_version": "156.0.8078.159",
@@ -2683,17 +3802,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -2925,373 +4033,6 @@
    "cost": 2.247866791412369
   },
   {
-   "connector": "patchright",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    17,
-    25
-   ],
-   "library_version": "1.66.1",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.59,
-   "memory_mb": 408.9,
-   "cpu_seconds": 3.28,
-   "render_ms": 226.10000000003492,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-akamai",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-amazon",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browser-use",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browserscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cleantalk",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare-challenge",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-creepjs",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "empty block page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome-hermes",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "empty block page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-deviceandbrowserinfo",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-fingerprint-scan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-google",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-imperva",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-kasada",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-perimeterx",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-pixelscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-recaptcha",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "reCAPTCHA v3 score 0.1"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-reddit",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: blocked by network security"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-sannysoft",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-scrapfly",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-shape",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-ticketmaster",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: <abuse-component"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-tls-fingerprint",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "score": 100.0,
-   "cost": 2.3105360781097395
-  },
-  {
    "connector": "zendriver",
    "browser": "chrome",
    "mode": "headed",
@@ -3301,7 +4042,7 @@
    ],
    "web": [
     17,
-    25
+    24
    ],
    "library_version": "0.20.1",
    "browser_version": "159.0.8154.112",
@@ -3417,17 +4158,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -3659,373 +4389,6 @@
    "cost": 2.485880486412145
   },
   {
-   "connector": "pydoll",
-   "browser": "chromium",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    17,
-    25
-   ],
-   "library_version": "3.0.1",
-   "browser_version": "156.0.8078.159",
-   "launch_seconds": 0.48,
-   "memory_mb": 366.0,
-   "cpu_seconds": 4.86,
-   "render_ms": 361.4000000000815,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-akamai",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-amazon",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browser-use",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browserscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cleantalk",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare-challenge",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-creepjs",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome-hermes",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "empty block page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-deviceandbrowserinfo",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-fingerprint-scan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-google",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-imperva",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-kasada",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-perimeterx",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-pixelscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-recaptcha",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "reCAPTCHA v3 score 0.1"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-reddit",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: blocked by network security"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-sannysoft",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-scrapfly",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-shape",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: noticed some unusual activity"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-ticketmaster",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: <abuse-component"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-tls-fingerprint",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "score": 100.0,
-   "cost": 2.9681379584909506
-  },
-  {
    "connector": "invisible-playwright",
    "browser": "default",
    "mode": "headed",
@@ -4035,7 +4398,7 @@
    ],
    "web": [
     17,
-    25
+    24
    ],
    "library_version": "79.67.0",
    "browser_version": "159.0",
@@ -4150,17 +4513,6 @@
      "verdict": "error",
      "reasons": [
       "ValueError: unrecognised page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
      ],
      "date": "2026-12-31",
      "machine": "github-actions"
@@ -4393,375 +4745,6 @@
    "cost": 4.445137542137573
   },
   {
-   "connector": "patchright",
-   "browser": "chrome",
-   "mode": "headed",
-   "local": [
-    11,
-    11
-   ],
-   "web": [
-    16,
-    25
-   ],
-   "library_version": "1.66.1",
-   "browser_version": "159.0.8154.112",
-   "launch_seconds": 0.58,
-   "memory_mb": 429.4,
-   "cpu_seconds": 2.63,
-   "render_ms": 181.89999999990687,
-   "tests": [
-    {
-     "test": "automation-globals",
-     "category": "protocol",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "botd",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "consistency",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "engine-features",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "headless-ua",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "http-headers",
-     "category": "network",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "known-browser",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "native-functions",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "navigator-webdriver",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "notification-permission",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-akamai",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Access Denied"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-amazon",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browser-use",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-browserscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cleantalk",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-cloudflare-challenge",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: Performing security verification"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-creepjs",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-datadome-hermes",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "empty block page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-deviceandbrowserinfo",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-fingerprint-scan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-google",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-imperva",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-kasada",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-perimeterx",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-pixelscan",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-recaptcha",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "reCAPTCHA v3 score 0.1"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-reddit",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: blocked by network security"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-sannysoft",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-scrapfly",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-shape",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: noticed some unusual activity"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-ticketmaster",
-     "category": "external",
-     "external": true,
-     "verdict": "detected",
-     "reasons": [
-      "block page: <abuse-component"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-tls-fingerprint",
-     "category": "external",
-     "external": true,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "window-screen",
-     "category": "fingerprint",
-     "external": false,
-     "verdict": "human",
-     "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    }
-   ],
-   "performance": {
-    "date": "2026-12-31",
-    "machine": "github-actions"
-   },
-   "score": 100.0,
-   "cost": 2.0292353125425677
-  },
-  {
    "connector": "zendriver",
    "browser": "chromium",
    "mode": "headed",
@@ -4771,7 +4754,7 @@
    ],
    "web": [
     15,
-    25
+    24
    ],
    "library_version": "0.20.1",
    "browser_version": "156.0.8078.159",
@@ -4887,17 +4870,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -5142,7 +5114,7 @@
    ],
    "web": [
     14,
-    25
+    24
    ],
    "library_version": "4.60.5",
    "browser_version": "159.0.0.0",
@@ -5258,17 +5230,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -5515,7 +5476,7 @@
    ],
    "web": [
     14,
-    25
+    24
    ],
    "library_version": "0.6.5",
    "browser_version": "146.0.7680.177",
@@ -5632,17 +5593,6 @@
      "verdict": "error",
      "reasons": [
       "ValueError: unrecognised page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
      ],
      "date": "2026-12-31",
      "machine": "github-actions"
@@ -5888,7 +5838,7 @@
    ],
    "web": [
     13,
-    25
+    24
    ],
    "library_version": "153.0.8010.36",
    "browser_version": "153.0.8010.68",
@@ -6004,17 +5954,6 @@
      "external": true,
      "verdict": "human",
      "reasons": [],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
-     ],
      "date": "2026-12-31",
      "machine": "github-actions"
     },
@@ -6265,7 +6204,7 @@
    ],
    "web": [
     13,
-    25
+    24
    ],
    "library_version": "4.60.5",
    "browser_version": "156.0.0.0",
@@ -6380,17 +6319,6 @@
      "verdict": "error",
      "reasons": [
       "ValueError: unrecognised page"
-     ],
-     "date": "2026-12-31",
-     "machine": "github-actions"
-    },
-    {
-     "test": "web-apivoid",
-     "category": "external",
-     "external": true,
-     "verdict": "error",
-     "reasons": [
-      "ValueError: no report on the page"
      ],
      "date": "2026-12-31",
      "machine": "github-actions"
