@@ -145,6 +145,8 @@ gh workflow run arena.yml -f connectors="nodriver moli" -f external=false
 
 ## Development
 
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome, AI-assisted ones too.
+
 Lint, format and type check:
 
 ```sh

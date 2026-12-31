@@ -54,9 +54,9 @@ Each connector has a manifest:
 ```yaml
 # connectors/patchright/connector.yaml
 name: patchright
-command: ["python", "connector.py"]
-browsers: [default, chrome, chromium, firefox]
+browsers: [default, chrome, chromium]
 modes: [headless, headed]
+repo: https://github.com/Kaliiiiiiiiii-Vinyzu/patchright-python
 ```
 
 The library version is pinned in its dependency file.
