@@ -69,6 +69,11 @@ def load_tests() -> dict[str, dict]:
     return {p.parent.name: yaml.safe_load(p.read_text()) for p in sorted(SUITE.glob("*/test.yaml"))}
 
 
+def blocks_web(tests: dict[str, dict], name: str) -> bool:
+    """Whether failing this local test keeps an entry from the websites."""
+    return tests[name].get("blocks_web", True)
+
+
 def load_connectors() -> dict[str, dict]:
     return {p.parent.name: yaml.safe_load(p.read_text()) for p in sorted(CONNECTORS.glob("*/connector.yaml"))}
 

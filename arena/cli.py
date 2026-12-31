@@ -60,10 +60,12 @@ def print_report(files: list[Path]) -> None:
 
 
 def passed_local(results: list[dict]) -> set[tuple[str, str, str]]:
-    """The entries with no failed local test. They are the only ones that visit websites."""
+    """The entries with no failed local test that blocks. They are the only ones that visit websites."""
+    tests = runner.load_tests()
     passed: dict[tuple[str, str, str], bool] = {}
     for result in results:
-        if result["category"] != runner.PERFORMANCE:  # it measures, it does not judge
+        # The performance test measures, it does not judge.
+        if result["category"] != runner.PERFORMANCE and runner.blocks_web(tests, result["test"]):
             key = (result["connector"], result["browser"], result["mode"])
             passed[key] = passed.get(key, True) and result["verdict"] == "human"
     return {key for key, ok in passed.items() if ok}
@@ -118,7 +120,7 @@ def main() -> None:
     run.add_argument(
         "--external",
         action="store_true",
-        help="then visit the external websites with the entries that passed every local test",
+        help="then visit the external websites with the entries that passed the local tests",
     )
     ranking = commands.add_parser("report", help="ranking from the results of previous runs")
     ranking.add_argument("files", nargs="*", type=Path, help="result files (default: the latest one)")
@@ -176,7 +178,7 @@ def main() -> None:
             eligible = [e for e in entries if e in passed_local(results)]
             random.shuffle(eligible)  # no entry always gets the websites first
             print(
-                f"\n{len(eligible)} of {len(entries)} entries passed every local test and visit the websites\n",
+                f"\n{len(eligible)} of {len(entries)} entries passed the local tests and visit the websites\n",
                 flush=True,
             )
             for entry in eligible:

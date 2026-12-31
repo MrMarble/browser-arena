@@ -1,0 +1,4 @@
+category: automation
+steps:
+  - goto: $page
+timeout: 15

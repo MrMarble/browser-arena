@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 from statistics import median
 
-from .runner import PERFORMANCE, load_connectors, load_tests, redact
+from .runner import PERFORMANCE, blocks_web, load_connectors, load_tests, redact
 
 # What breaks a tie, all of them "lower is better". Taken from the performance test only, so that every
 # entry is compared on the same work.
@@ -182,15 +182,17 @@ def entry_html(position: int, entry: dict, repos: dict[str, str]) -> str:
 def update(published: list[dict], rows: list[dict]) -> list[dict]:
     """The published entries with what these rows measured again. Everything else stays as it was.
 
-    An entry that now fails a local test also loses its website results, as it may no longer visit them.
-    Connectors and tests that no longer exist are dropped.
+    An entry that now fails a local test that blocks the websites also loses its website results, as it may no
+    longer visit them. Connectors and tests that no longer exist are dropped.
     """
     connectors, known = load_connectors(), load_tests()
     merged = {(r["connector"], r["browser"], r["mode"]): r for r in published if r["connector"] in connectors}
     for row in rows:
         key = (row["connector"], row["browser"], row["mode"])
         old = merged.get(key, {"tests": []})
-        failed = any(not t["external"] and t["verdict"] != "human" for t in row["tests"])
+        failed = any(
+            not t["external"] and t["verdict"] != "human" and blocks_web(known, t["test"]) for t in row["tests"]
+        )
         tests = {t["test"]: t for t in old["tests"] if t["test"] in known and not (failed and t["external"])}
         tests |= {t["test"]: t for t in row["tests"]}
         merged[key] = old | row | {"tests": [tests[name] for name in sorted(tests)]}

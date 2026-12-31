@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>user-activation</title>
+<p id="ready">ready</p>
+<p id="status">running</p>
+<script>
+  // Nobody clicks or types here, so the page must not count as used. Reading it through a driver can.
+  const collect = async () => {
+    await new Promise((resolve) => setTimeout(resolve, 3000)); // the driver reads the page meanwhile
+    return { hasBeenActive: navigator.userActivation?.hasBeenActive ?? null };
+  };
+
+  async function main() {
+    const run = new URLSearchParams(location.search).get("run");
+    const response = await fetch(`/signals/${run}`, { method: "POST", body: JSON.stringify(await collect()) });
+    document.getElementById("status").textContent = await response.text();
+  }
+  main();
+</script>

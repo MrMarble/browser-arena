@@ -1,0 +1,8 @@
+category: automation
+# A weak hint, which depends on how a script reads the page: it counts in the ranking, not against visiting websites.
+blocks_web: false
+steps:
+  - goto: $page
+  - wait: "#ready"
+  - text: "#ready"
+timeout: 15

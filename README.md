@@ -6,8 +6,8 @@ each of them, every one as its own documentation says to use it, and publishes a
 **[See the ranking](https://mrmarble.dev/browser-arena/)** · [raw data](https://mrmarble.dev/browser-arena/data.json)
 
 - **20 connectors**, in the browsers and modes each one supports.
-- **Local tests**: 11 bot detection checks served by the arena itself, so results do not depend on the network.
-- **Websites**: 25 third-party pages, visited only by the entries that pass every local test.
+- **Local tests**: 14 bot detection checks served by the arena itself, so results do not depend on the network.
+- **Websites**: 25 third-party pages, visited only by the entries that pass the local tests (all but `user-activation`, a weak hint).
 - **Performance**: launch time, memory, CPU and render time, used to break ties.
 
 Read the numbers with care: websites are visited once per run and their answer depends on the IP address and
@@ -73,6 +73,9 @@ Kameleo, Multilogin, GoLogin, Octo Browser and Surfsky.
 | window-screen | window and screen sizes are impossible |
 | notification-permission | the two permission APIs contradict each other |
 | known-browser | the user agent is not the one of a known browser |
+| cdp-debugger | a DevTools client that enabled the `Runtime` domain is listening |
+| launch-switches | popup blocking or the limit on history changes is turned off |
+| user-activation | the page counts as used although nobody clicked or typed (does not block the websites) |
 
 A test must not flag a normal browser: check new ones with `arena serve`.
 
@@ -99,7 +102,8 @@ reCAPTCHA v3 score (below 0.5 counts as a bot; the tool allows 5 checks per hour
 those visits about 12 minutes apart) and the TLS, HTTP/2 and header fingerprint, which the local
 tests cannot see because their server speaks plain HTTP. Only what a page calls a bot counts, not what it calls
 suspicious, and checks that depend on the machine (GPU, IP address) are left out. With `--external`, all
-local tests run first and only the entries that pass every one of them visit the websites, in random
+local tests run first and only the entries that pass them visit the websites (`blocks_web: false` in a
+`test.yaml` exempts a test, which still counts in the ranking), in random
 order. `-t web-...` runs a single website test without that filter. Each run is one visit per website, with
 a pause in between, and solves no captchas. The results depend on your IP address, and the
 sites' terms may not allow automated visits.
@@ -114,7 +118,7 @@ uv run arena list                   # list connectors and tests
 uv run arena serve                  # open the tests in your own browser
 uv run arena run                    # headed (on Xvfb) where supported, once per test
 uv run arena run --mode all         # headed and headless
-uv run arena run --external         # local tests, then websites for the entries that passed them all
+uv run arena run --external         # local tests, then websites for the entries that passed them
 uv run arena report                 # ranking from the latest results
 uv run arena site                   # static website with the ranking, in docs/
 uv run arena run --mode headless --runs 5
